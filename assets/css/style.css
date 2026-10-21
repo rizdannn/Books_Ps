@@ -1,0 +1,459 @@
+/* =====================================================================
+   STYLE.CSS - Neo Rental PS
+   Mau ganti warna? Ubah di bagian "VARIABEL" di bawah ini.
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIABEL  <-- GANTI WARNA / UKURAN DI SINI
+   ===================================================================== */
+:root {
+    --biru:            #3a63e0;   /* warna utama: brand, tombol, filter aktif   */
+    --biru-gelap:      #2c4dba;   /* tombol saat disorot / dipilih              */
+    --biru-muda:       #eef1fd;   /* latar kotak ikon & kotak alamat            */
+    --label-bg:        #e3e8fb;   /* latar label konsol (PS 4 / PS 5 Pro)       */
+    --label-teks:      #3446a8;   /* tulisan label konsol                       */
+    --status-bg:       #e8eff6;   /* latar label "Tersedia"                     */
+    --status-teks:     #1b5370;   /* tulisan & titik label "Tersedia"           */
+    --latar:           #f8f6fe;   /* latar halaman                              */
+    --kartu:           #ffffff;   /* latar kartu                                */
+    --teks:            #151a2d;   /* teks utama                                 */
+    --teks-redup:      #5c6479;   /* teks sekunder                              */
+    --titik-siap:      #5cc8f2;   /* titik kecil di "Bilik Siap Pakai"          */
+
+    --radius-kartu:    20px;      /* kelengkungan sudut kartu                   */
+    --radius-kecil:    14px;      /* kelengkungan kotak ikon / alamat           */
+    --bayangan:        0 2px 12px rgba(40, 56, 130, 0.07);
+}
+
+
+/* =====================================================================
+   2. RESET & DASAR
+   ===================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;  /* GANTI font di sini */
+    color: var(--teks);
+    background-color: var(--latar);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Gambar ikon (<img class="ikon">): ukurannya mengikuti font-size tempatnya.
+   Mau ikon lebih besar/kecil? Ubah font-size di pembungkusnya
+   (contoh: .bilik-gambar untuk controller, .alamat-ikon untuk pin lokasi). */
+.ikon {
+    display: block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* Cincin fokus untuk pengguna keyboard */
+:focus-visible {
+    outline: 3px solid var(--biru);
+    outline-offset: 2px;
+}
+
+
+/* =====================================================================
+   3. HEADER (bar atas)
+   ===================================================================== */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--kartu);
+    box-shadow: 0 1px 10px rgba(40, 56, 130, 0.08);
+}
+
+.topbar-isi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0.8rem 1.1rem;
+}
+
+.btn-notif {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.btn-notif:hover {
+    background-color: var(--biru-muda);
+}
+
+.brand {
+    display: block;
+    font-size: 1.15rem;       /* ukuran nama brand */
+    font-weight: 800;
+    color: var(--biru);       /* warna nama brand  */
+    line-height: 1.2;
+}
+
+.subjudul {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--teks);
+}
+
+
+/* =====================================================================
+   4. LAYOUT UTAMA
+   ===================================================================== */
+.konten {
+    max-width: 960px;          /* lebar maksimal isi halaman */
+    margin: 0 auto;
+    padding: 1rem 1rem 2.5rem;
+}
+
+
+/* =====================================================================
+   5. KARTU SAMBUTAN (hero)
+   ===================================================================== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--kartu);
+    border-radius: var(--radius-kartu);
+    padding: 1.25rem;
+    box-shadow: var(--bayangan);
+    margin-bottom: 1.5rem;
+}
+
+/* Cahaya biru lembut di pojok kanan bawah */
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(58, 99, 224, 0.14), transparent 70%);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--biru);
+    margin-bottom: 0.75rem;
+}
+
+.hero-label .ikon {
+    font-size: 1.1rem;
+}
+
+.hero h1 {
+    font-size: 1.9rem;          /* ukuran judul sambutan */
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.7rem;
+}
+
+.hero-teks {
+    color: var(--teks-redup);
+    margin-bottom: 1.1rem;
+    max-width: 52ch;
+}
+
+.alamat {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--biru-muda);
+    border-radius: var(--radius-kecil);
+    padding: 0.75rem 0.9rem;
+}
+
+.alamat-ikon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--kartu);
+    color: var(--biru);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.alamat-jalan {
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.alamat-jam {
+    font-size: 0.82rem;
+    color: var(--teks-redup);
+}
+
+
+/* =====================================================================
+   6. KATEGORI KONSOL + FILTER
+   ===================================================================== */
+.kategori {
+    margin-bottom: 1.1rem;
+}
+
+.kategori-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    padding: 0 0.15rem;
+}
+
+.kategori-atas h2 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teks-redup);
+}
+
+.siap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--biru);
+}
+
+.titik-siap {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--titik-siap);
+}
+
+.filter-konsol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.filter-konsol a {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--kartu);
+    color: var(--teks);
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: var(--bayangan);
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.filter-konsol a:hover {
+    background-color: var(--biru-muda);
+}
+
+.filter-konsol a.aktif {
+    background-color: var(--biru);     /* warna filter yang sedang dipilih */
+    color: #fff;
+}
+
+
+/* =====================================================================
+   7. DAFTAR BILIK (kartu-kartu)
+   2 kolom di HP, otomatis lebih banyak kolom di layar lebar
+   ===================================================================== */
+.daftar-bilik {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));   /* 2 kolom di HP */
+    gap: 0.9rem;
+    margin-top: 1.4rem;
+}
+
+.bilik {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--kartu);
+    border-radius: var(--radius-kartu);
+    padding: 0.9rem;
+    box-shadow: var(--bayangan);
+}
+
+/* Supaya atribut hidden (dipakai filter) benar-benar menyembunyikan kartu */
+.bilik[hidden] {
+    display: none;
+}
+
+.bilik.terpilih {
+    outline: 2px solid var(--biru);    /* garis penanda bilik yang dipilih */
+}
+
+.bilik-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.label-konsol {
+    padding: 0.2rem 0.5rem;
+    border-radius: 8px;
+    background-color: var(--label-bg);
+    color: var(--label-teks);
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.label-konsol[hidden] {
+    display: none;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--status-bg);
+    color: var(--status-teks);
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.titik {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background-color: var(--status-teks);
+}
+
+.bilik h3 {
+    margin-top: 0.7rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.bilik-gambar {
+    display: grid;
+    place-items: center;
+    height: 3.6rem;
+    margin: 0.6rem 0 0.7rem;
+    border-radius: var(--radius-kecil);
+    background-color: var(--biru-muda);
+    color: var(--biru);
+    font-size: 1.8rem;          /* UKURAN gambar controller (ubah angka ini) */
+}
+
+.tarif-label {
+    font-size: 0.75rem;
+    color: var(--teks-redup);
+}
+
+.tarif {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.tarif .per-jam {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--teks-redup);
+}
+
+.btn-pilih {
+    margin-top: auto;           /* tombol selalu menempel di dasar kartu */
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--biru);   /* warna tombol Pilih Bilik */
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background-color 0.15s;
+}
+
+/* Jarak antara harga dan tombol */
+.tarif + .btn-pilih {
+    margin-top: 0.8rem;
+}
+
+.btn-pilih:hover,
+.bilik.terpilih .btn-pilih {
+    background-color: var(--biru-gelap);
+}
+
+
+/* =====================================================================
+   8. RESPONSIVE
+   ===================================================================== */
+@media (min-width: 640px) {
+    .daftar-bilik {
+        grid-template-columns: repeat(3, minmax(0, 1fr));   /* 3 kolom di tablet */
+    }
+
+    .konten {
+        padding-top: 1.5rem;
+    }
+
+    .hero {
+        padding: 1.75rem;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+}
+
+@media (min-width: 900px) {
+    .daftar-bilik {
+        grid-template-columns: repeat(4, minmax(0, 1fr));   /* 4 kolom di laptop */
+    }
+}
+
+/* Pesan kalau tidak ada bilik */
+.kosong {
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--teks-redup);
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
