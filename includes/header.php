@@ -3,6 +3,7 @@
 // Cara pakai di setiap halaman (sebelum memanggil file ini):
 //   $page_title    = "Daftar Bilik";   // teks di tab browser
 //   $page_subtitle = "Daftar Bilik";   // teks kecil di bawah nama brand (boleh dikosongkan)
+//   $tombol_kembali = "index.php";     // (opsional) kalau diisi, header berubah jadi mode kembali
 //   include __DIR__ . '/includes/header.php';
 
 // $base = awalan path ke root proyek, supaya link CSS/JS/gambar tetap benar
@@ -26,6 +27,20 @@ $base   = $__rel === '' ? '' : str_repeat('../', substr_count($__rel, '/') + 1);
 </head>
 <body>
 
+<?php if (!empty($tombol_kembali)): ?>
+    <!-- Mode halaman dalam: tombol kembali + judul di tengah.
+         Aktifkan dengan mengisi $tombol_kembali = "index.php"; sebelum include header -->
+    <header class="topbar">
+        <div class="topbar-isi topbar-form">
+            <a class="btn-kembali" href="<?php echo $base . $tombol_kembali; ?>" aria-label="Kembali">
+                <img src="<?php echo $base; ?>assets/img/panah-kiri.svg" alt="" width="22" height="22">
+            </a>
+            <h1 class="judul-form"><?php echo htmlspecialchars($page_title); ?></h1>
+            <span class="penyeimbang" aria-hidden="true"></span>
+        </div>
+    </header>
+<?php else: ?>
+    <!-- Mode beranda: nama brand + lonceng -->
     <header class="topbar">
         <div class="topbar-isi">
             <div class="brand-grup">
@@ -39,5 +54,6 @@ $base   = $__rel === '' ? '' : str_repeat('../', substr_count($__rel, '/') + 1);
             </button>
         </div>
     </header>
+<?php endif; ?>
 
     <main class="konten">

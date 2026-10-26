@@ -9,6 +9,7 @@
    ===================================================================== */
 :root {
     --biru:            #3a63e0;   /* warna utama: brand, tombol, filter aktif   */
+    --biru-tua:        #1d45bd;   /* biru tua: tombol Konfirmasi & Selesai, kode tiket */
     --biru-gelap:      #2c4dba;   /* tombol saat disorot / dipilih              */
     --biru-muda:       #eef1fd;   /* latar kotak ikon & kotak alamat            */
     --label-bg:        #e3e8fb;   /* latar label konsol (PS 4 / PS 5 Pro)       */
@@ -394,6 +395,9 @@ button {
 }
 
 .btn-pilih {
+    display: block;
+    text-align: center;
+    text-decoration: none;
     margin-top: auto;           /* tombol selalu menempel di dasar kartu */
     padding: 0.75rem 1rem;
     border: none;
@@ -455,5 +459,953 @@ button {
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
+    }
+}
+
+/* =====================================================================
+   9. HEADER MODE "KEMBALI" (halaman Form Reservasi)
+   ===================================================================== */
+.topbar-form {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr 2.4rem;   /* tombol kembali | judul | penyeimbang */
+    align-items: center;
+}
+
+.btn-kembali {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+}
+
+.btn-kembali:hover {
+    background-color: var(--biru-muda);
+}
+
+.judul-form {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+
+/* =====================================================================
+   10. HALAMAN FORM RESERVASI
+   ===================================================================== */
+.reservasi {
+    max-width: 560px;
+    margin: 0 auto;
+    padding-bottom: 5.5rem;     /* ruang supaya isi tidak tertutup bar bawah */
+}
+
+.kartu {
+    background-color: var(--kartu);
+    border-radius: var(--radius-kartu);
+    padding: 1.1rem;
+    box-shadow: var(--bayangan);
+    margin-bottom: 1rem;
+}
+
+.reservasi-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+}
+
+.chip-konsol {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--label-bg);
+    color: var(--label-teks);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.foto-bilik {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.8rem;
+    min-height: 11rem;                       /* tinggi kotak gambar */
+    border-radius: var(--radius-kartu);
+    background-color: var(--biru-muda);
+    text-align: center;
+}
+
+.foto-bilik img {
+    width: 6rem;                             /* ukuran controller besar */
+    height: 6rem;
+    object-fit: contain;
+}
+
+.foto-bilik p {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teks-redup);
+}
+
+.info-harga {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.info-harga .kanan {
+    text-align: right;
+}
+
+.label-kecil {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--teks-redup);
+}
+
+.nomor-bilik {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.harga-biru {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--biru);
+}
+
+.harga-biru .per-jam {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--teks-redup);
+}
+
+.judul-kartu {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.ikon-kotak {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 10px;
+    background-color: var(--biru-muda);
+}
+
+.isi-kartu {
+    color: var(--teks-redup);
+}
+
+.chip-daftar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--biru-muda);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Bar yang menempel di dasar layar */
+.bar-bawah {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    background-color: var(--kartu);
+    box-shadow: 0 -2px 14px rgba(40, 56, 130, 0.1);
+}
+
+.bar-bawah-isi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0.8rem 1rem;
+}
+
+.btn-lanjut {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    max-width: 260px;
+    padding: 0.9rem 1.2rem;
+    border: none;
+    border-radius: 14px;
+    background-color: var(--biru);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: background-color 0.15s;
+}
+
+.btn-lanjut:hover {
+    background-color: var(--biru-gelap);
+}
+
+
+/* =====================================================================
+   11. HALAMAN BOOKING (form data diri, jadwal, durasi, rincian)
+   ===================================================================== */
+.booking {
+    max-width: 560px;
+    margin: 0 auto;
+    padding-bottom: 6rem;          /* ruang supaya isi tidak tertutup tombol bawah */
+}
+
+/* ---- Ringkasan bilik di bagian atas ---- */
+.ringkas {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.ringkas-ikon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 14px;
+    background-color: var(--biru-muda);
+}
+
+.ringkas-isi {
+    flex: 1;
+    min-width: 0;
+}
+
+.ringkas-chip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+
+.chip-kecil {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--label-bg);
+    color: var(--label-teks);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.chip-kecil.hijau {
+    background-color: var(--status-bg);
+    color: var(--status-teks);
+}
+
+.ringkas-judul {
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.ringkas-tarif {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.ringkas-tarif strong {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--biru);
+}
+
+.ringkas-deskripsi {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--teks-redup);
+}
+
+/* ---- Judul kartu + chip "Langkah 2 dari 3" ---- */
+.judul-baris {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.judul-baris .judul-kartu {
+    margin-bottom: 0;
+}
+
+.chip-langkah {
+    padding: 0.2rem 0.6rem;
+    border-radius: 8px;
+    background-color: #eceff6;
+    color: var(--teks-redup);
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ---- Kolom isian ---- */
+.field {
+    min-width: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.field-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.field label,
+.field legend,
+.label-field {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.field legend {
+    margin-bottom: 0.4rem;
+    padding: 0;
+}
+
+.wajib {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--biru);
+}
+
+.chip-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    background-color: var(--status-bg);
+    color: var(--status-teks);
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.input-ikon {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0 1rem;
+    border: 1.5px solid #dde1ee;
+    border-radius: 14px;
+    background-color: #fff;
+}
+
+.input-ikon:focus-within {
+    border-color: var(--biru);
+    box-shadow: 0 0 0 3px rgba(58, 99, 224, 0.15);
+}
+
+.input-ikon input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.95rem 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--teks);
+}
+
+.input-ikon input::placeholder {
+    color: #9aa1b5;
+}
+
+/* Merah kalau isinya salah (setelah pengguna mengetik) */
+.input-ikon:has(input:user-invalid) {
+    border-color: #d9534f;
+}
+
+.bantuan {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--teks-redup);
+}
+
+/* ---- Tanggal ---- */
+.kotak-tanggal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    background-color: var(--biru-muda);
+    font-weight: 600;
+}
+
+.kotak-tanggal span {
+    flex: 1;
+}
+
+/* Input tanggal asli: transparan, menutupi seluruh kotak */
+.kotak-tanggal input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.kotak-tanggal:focus-within {
+    outline: 3px solid var(--biru);
+    outline-offset: 2px;
+}
+
+/* ---- Jam mulai & estimasi selesai ---- */
+.dua-kolom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.dua-kolom .field {
+    margin-bottom: 0;
+}
+
+.pilih-jam {
+    width: 100%;
+    padding: 0.95rem 2.2rem 0.95rem 1rem;
+    border: 1.5px solid #dde1ee;
+    border-radius: 14px;
+    background: #fff url("../img/chevron-bawah.svg") no-repeat right 0.8rem center / 1rem;
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--teks);
+}
+
+.kotak-selesai {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    background-color: var(--biru-muda);
+    color: var(--biru-gelap);
+    font-weight: 800;
+}
+
+/* ---- Pilihan durasi (radio yang tampil seperti tombol) ---- */
+.durasi-daftar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+}
+
+.durasi {
+    position: relative;
+}
+
+.durasi input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.durasi span {
+    display: block;
+    padding: 0.85rem 0;
+    border: 1.5px solid #dde1ee;
+    border-radius: 12px;
+    background-color: #fff;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.durasi input:checked + span {
+    background-color: var(--biru);       /* warna durasi yang dipilih */
+    border-color: var(--biru);
+    color: #fff;
+}
+
+.durasi input:focus-visible + span {
+    outline: 3px solid var(--biru);
+    outline-offset: 2px;
+}
+
+/* ---- Rincian pembayaran ---- */
+.rincian-baris {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--teks-redup);
+}
+
+.rincian-baris .nilai {
+    font-weight: 800;
+    color: var(--teks);
+    white-space: nowrap;
+}
+
+.rincian-baris .nilai.hijau {
+    color: var(--status-teks);
+}
+
+.rincian-garis {
+    margin: 0.9rem 0;
+    border: 0;
+    border-top: 2px dashed #dde1ee;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.label-total {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.total-angka {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--biru);
+}
+
+/* ---- Kotak catatan ---- */
+.kotak-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background-color: var(--biru-muda);
+    font-size: 0.85rem;
+}
+
+/* ---- Tombol konfirmasi ---- */
+.btn-konfirmasi {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1.05rem;
+    border: 0;
+    border-radius: 16px;
+    background-color: var(--biru);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 20px rgba(58, 99, 224, 0.3);
+    transition: background-color 0.15s;
+}
+
+.btn-konfirmasi:hover {
+    background-color: var(--biru-gelap);
+}
+
+
+
+/* =====================================================================
+   12. HALAMAN TIKET RESERVASI
+   ===================================================================== */
+.tiket-halaman {
+    max-width: 560px;
+    margin: 0 auto;
+    padding-bottom: 1rem;
+}
+
+/* ---- Tanda berhasil ---- */
+.sukses {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0.5rem 0 1.4rem;
+    text-align: center;
+}
+
+.sukses-cincin {
+    display: grid;
+    place-items: center;
+    width: 6.2rem;
+    height: 6.2rem;
+    border-radius: 50%;
+    background-color: rgba(58, 99, 224, 0.12);      /* lingkaran luar yang samar */
+}
+
+.sukses-bulat {
+    display: grid;
+    place-items: center;
+    width: 4.6rem;
+    height: 4.6rem;
+    border-radius: 50%;
+    background-color: var(--biru-tua);
+    box-shadow: 0 6px 16px rgba(29, 69, 189, 0.35);
+}
+
+.sukses-cek {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+.chip-terverifikasi {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.9rem 0 0.6rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background-color: #c8e9f7;
+    color: #123c52;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.chip-terverifikasi .titik {
+    background-color: #123c52;
+}
+
+.sukses h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.sukses-teks {
+    max-width: 30ch;
+    margin-top: 0.4rem;
+    color: var(--teks-redup);
+}
+
+/* ---- Tiket ---- */
+.tiket {
+    padding: 0;
+    overflow: hidden;        /* memotong lekukan yang keluar dari kartu */
+}
+
+.tiket-atas,
+.tiket-bawah {
+    padding: 1.1rem;
+}
+
+.tiket-judul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.label-kode {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--teks-redup);
+}
+
+.kupon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--biru);
+}
+
+.kotak-kode {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius-kecil);
+    background-color: var(--biru-muda);
+}
+
+.kode-teks {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--biru-tua);
+}
+
+.kode-teks .pagar {
+    margin-right: 0.45rem;
+    font-size: 1.25rem;
+}
+
+.btn-salin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--biru);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.btn-salin:hover {
+    background-color: var(--biru-gelap);
+}
+
+/* Garis putus-putus dengan lekukan di kedua sisi */
+.tiket-garis {
+    position: relative;
+    height: 0;
+    margin: 0 1.1rem;
+    border-top: 2px dashed #cfd5ea;
+}
+
+.tiket-garis::before,
+.tiket-garis::after {
+    content: "";
+    position: absolute;
+    top: -0.8rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background-color: var(--latar);       /* sama dengan latar halaman */
+}
+
+.tiket-garis::before {
+    left: -1.9rem;
+}
+
+.tiket-garis::after {
+    right: -1.9rem;
+}
+
+.judul-detail {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.chip-stasiun {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #e4e7f5;
+    color: var(--teks-redup);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.baris-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.55rem 0;
+}
+
+.detail-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--teks-redup);
+}
+
+.baris-detail strong {
+    text-align: right;
+    font-weight: 800;
+}
+
+.baris-detail strong.biru {
+    color: var(--biru);
+}
+
+.kotak-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.8rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-kecil);
+    background-color: var(--biru-muda);
+}
+
+.total-label {
+    font-size: 0.82rem;
+    color: var(--teks-redup);
+}
+
+.total-bayar {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--status-teks);
+}
+
+.total-angka-tiket {
+    font-size: 1.6rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* ---- Kotak peringatan ---- */
+.kotak-penting {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1.1rem;
+    padding: 1rem;
+    border-radius: var(--radius-kecil);
+    background-color: #f9dcd9;
+}
+
+.penting-ikon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background-color: #b3261e;
+}
+
+.penting-judul {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #b3261e;
+}
+
+.penting-teks {
+    font-size: 0.82rem;
+    color: #7d3a35;
+}
+
+/* ---- Tombol di bawah tiket ---- */
+.aksi-tiket {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.btn-selesai {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 16px;
+    background-color: var(--biru-tua);          /* warna tombol Konfirmasi & Selesai */
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(29, 69, 189, 0.28);
+}
+
+.btn-selesai:hover {
+    background-color: var(--biru-gelap);
+    text-decoration: none;
+}
+
+.aksi-dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+}
+
+.btn-sekunder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    border: 0;
+    border-radius: 14px;
+    background-color: #dfe5fa;
+    color: var(--teks);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.btn-sekunder.teal {
+    color: var(--status-teks);
+}
+
+.btn-sekunder:hover {
+    background-color: #d0d8f6;
+    text-decoration: none;
+}
+
+/* ---- Saat dicetak / disimpan sebagai PDF: sembunyikan header dan tombol ---- */
+@media print {
+    .topbar,
+    .aksi-tiket,
+    .btn-salin {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
     }
 }

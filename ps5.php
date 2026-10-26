@@ -51,7 +51,7 @@ include __DIR__ . '/includes/header.php';
                 </div>
                 <p class="tarif-label">Tarif Sewa</p>
                 <p class="tarif">Rp 15.000 <span class="per-jam">/ jam</span></p>
-                <button type="button" class="btn-pilih">Pilih Bilik</button>
+                <a class="btn-pilih" href="<?php echo $base; ?>reservasi.php?bilik=Bilik+03&amp;konsol=ps5&amp;tarif=15000">Pilih Bilik</a>
             </article>
 
             <article class="bilik">
@@ -64,7 +64,7 @@ include __DIR__ . '/includes/header.php';
                 </div>
                 <p class="tarif-label">Tarif Sewa</p>
                 <p class="tarif">Rp 15.000 <span class="per-jam">/ jam</span></p>
-                <button type="button" class="btn-pilih">Pilih Bilik</button>
+                <a class="btn-pilih" href="<?php echo $base; ?>reservasi.php?bilik=Bilik+04&amp;konsol=ps5&amp;tarif=15000">Pilih Bilik</a>
             </article>
 
             <article class="bilik">
@@ -77,7 +77,7 @@ include __DIR__ . '/includes/header.php';
                 </div>
                 <p class="tarif-label">Tarif Sewa</p>
                 <p class="tarif">Rp 15.000 <span class="per-jam">/ jam</span></p>
-                <button type="button" class="btn-pilih">Pilih Bilik</button>
+                <a class="btn-pilih" href="<?php echo $base; ?>reservasi.php?bilik=Bilik+06&amp;konsol=ps5&amp;tarif=15000">Pilih Bilik</a>
             </article>
 
         </section>
