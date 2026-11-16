@@ -1,21 +1,46 @@
 <?php
+require_once __DIR__ . '/includes/koneksi.php';
+require_once __DIR__ . '/includes/fungsi.php';
+
+// Data bilik dibaca dari database (bukan dari alamat), supaya tarif tidak bisa diubah-ubah
+$bilik = ambilBilik(db(), null, $_GET['bilik'] ?? '')[0] ?? null;
+if (!$bilik) {
+    header('Location: index.php');
+    exit;
+}
+$terisi = ambilTerisiHariIni(db(), (int) $bilik['id']);   // jam yang sudah dipesan hari ini
+
+$pesan_error = [
+    'data'   => 'Data yang kamu isi belum benar. Periksa nama dan nomor HP.',
+    'jam'    => 'Jam yang dipilih tidak valid atau sudah lewat. Silakan pilih jam lain.',
+    'bentrok'=> 'Jam yang kamu pilih baru saja dipesan orang lain. Silakan pilih jam lain.',
+    'server' => 'Terjadi gangguan saat menyimpan booking. Coba lagi sebentar lagi.',
+];
+$error = $pesan_error[$_GET['error'] ?? ''] ?? null;
+
 $page_title     = "Form Reservasi";
 $tombol_kembali = "reservasi.php";      // tombol panah kiri (JavaScript menambahkan data bilik ke link ini)
 include __DIR__ . '/includes/header.php';
 ?>
 
         <!--
-            Form ini dikirim lewat GET ke konfirmasi.php (halaman berikutnya).
-            Validasi dasar memakai atribut HTML: required, pattern, minlength.
+            Form dikirim lewat POST ke proses-booking.php, yang memeriksa ulang semua data
+            di server lalu menyimpan reservasi ke database.
+            Data di atribut data-* dipakai app.js untuk membatasi pilihan jam.
         -->
-        <form class="booking" id="form-booking" action="<?php echo $base; ?>konfirmasi.php" method="get">
+        <form class="booking" id="form-booking" action="<?php echo $base; ?>proses-booking.php" method="post"
+              data-bilik="<?php echo h($bilik['nama']); ?>"
+              data-konsol="<?php echo h($bilik['konsol']); ?>"
+              data-tarif="<?php echo (int) $bilik['tarif']; ?>"
+              data-hari-ini="<?php echo date('Y-m-d'); ?>"
+              data-jam-sekarang="<?php echo date('G'); ?>"
+              data-terisi="<?php echo h(json_encode($terisi)); ?>">
 
-            <!-- Data bilik yang dibawa ke halaman berikutnya (diisi JavaScript) -->
-            <input type="hidden" name="bilik"   id="in-bilik">
-            <input type="hidden" name="konsol"  id="in-konsol">
-            <input type="hidden" name="tarif"   id="in-tarif">
-            <input type="hidden" name="selesai" id="in-selesai">
-            <input type="hidden" name="total"   id="in-total">
+            <input type="hidden" name="bilik" value="<?php echo h($bilik['nama']); ?>">
+
+            <?php if ($error): ?>
+            <div class="kotak-error" role="alert"><?php echo h($error); ?></div>
+            <?php endif; ?>
 
             <!-- ===== Ringkasan bilik ===== -->
             <section class="kartu">
@@ -67,7 +92,6 @@ include __DIR__ . '/includes/header.php';
                         <label for="hp">No HP / WhatsApp</label>
                         <span class="chip-wa">
                             <img src="<?php echo $base; ?>assets/img/pesan.svg" alt="" width="12" height="12">
-                            Notifikasi WA
                         </span>
                     </div>
                     <div class="input-ikon">
@@ -76,19 +100,16 @@ include __DIR__ . '/includes/header.php';
                                pattern="08[0-9]{8,11}" title="Awali dengan 08, total 10-13 angka. Contoh: 081234567890"
                                autocomplete="tel" placeholder="081234567890">
                     </div>
-                    <p class="bantuan">Voucher e-ticket kode unik akan dikirimkan otomatis ke nomor ini.</p>
                 </div>
 
-                <!-- Tanggal -->
+                <!-- Tanggal: hanya hari ini (tidak bisa diganti) -->
                 <div class="field">
-                    <div class="field-label"><label for="tanggal">Tanggal Booking</label></div>
+                    <div class="field-label"><span class="label-field">Tanggal Booking</span></div>
                     <div class="kotak-tanggal">
                         <img src="<?php echo $base; ?>assets/img/kalender.svg" alt="" width="20" height="20">
                         <span id="teks-tanggal">Hari ini</span>
-                        <img src="<?php echo $base; ?>assets/img/chevron-bawah.svg" alt="" width="18" height="18">
-                        <!-- input tanggal asli: transparan, menutupi kotak -->
-                        <input type="date" id="tanggal" name="tanggal" required>
                     </div>
+                    <p class="bantuan">Booking hanya tersedia untuk hari ini.</p>
                 </div>
 
                 <!-- Jam mulai & estimasi selesai -->
@@ -130,10 +151,6 @@ include __DIR__ . '/includes/header.php';
                     <span class="nilai" id="rincian-tarif">Rp 20.000</span>
                 </div>
                 <div class="rincian-baris">
-                    <span>Biaya Platform &amp; Sanitasi Booth</span>
-                    <span class="nilai hijau">Gratis</span>
-                </div>
-                <div class="rincian-baris">
                     <span id="rincian-stik">DualShock 4 Wireless Controller (2×)</span>
                     <span class="nilai hijau">Termasuk</span>
                 </div>
@@ -158,7 +175,7 @@ include __DIR__ . '/includes/header.php';
             <!-- ===== Tombol di dasar layar ===== -->
             <div class="bar-bawah">
                 <div class="bar-bawah-isi">
-                    <button type="submit" class="btn-konfirmasi">
+                    <button type="submit" class="btn-konfirmasi" id="btn-konfirmasi">
                         Konfirmasi Booking
                         <img src="<?php echo $base; ?>assets/img/panah-kanan.svg" alt="" width="18" height="18">
                     </button>

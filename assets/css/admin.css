@@ -1,0 +1,294 @@
+/* =====================================================================
+   ADMIN.CSS - Neo Rental PS (halaman admin)
+   Memakai variabel warna dari style.css. Semua kelas berawalan "adm-".
+   ===================================================================== */
+
+.adm { padding-bottom: 5rem; }   /* ruang agar isi tidak tertutup nav bawah */
+[hidden] { display: none !important; }
+
+/* ---------- Header ---------- */
+.adm-topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--kartu);
+    box-shadow: 0 1px 10px rgba(40, 56, 130, 0.08);
+}
+.adm-topbar-isi {
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 960px; margin: 0 auto; padding: 0.7rem 1rem;
+}
+.adm-brand { display: flex; align-items: center; gap: 0.6rem; }
+.adm-logo {
+    display: grid; place-items: center;
+    width: 2.2rem; height: 2.2rem; border-radius: 10px;
+    background: var(--biru); color: #fff;
+}
+.adm-brand-nama { display: block; font-size: 1rem; font-weight: 800; line-height: 1.2; }
+.adm-brand-sub  { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; color: var(--biru); }
+.adm-topbar-aksi { display: flex; align-items: center; gap: 0.5rem; }
+.adm-ikon-btn {
+    display: grid; place-items: center; width: 2.3rem; height: 2.3rem;
+    border: none; border-radius: 50%; background: transparent; color: var(--teks);
+}
+.adm-ikon-btn:hover { background: var(--biru-muda); }
+.adm-avatar {
+    display: grid; place-items: center; width: 2.3rem; height: 2.3rem;
+    border: none; border-radius: 50%; background: var(--biru-tua); color: #fff;
+}
+
+/* ---------- Isi halaman ---------- */
+.adm-konten { max-width: 960px; margin: 0 auto; padding: 1rem 1rem 2rem; }
+
+.adm-judul { text-align: center; margin-bottom: 1rem; }
+.adm-chip-live {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.2rem 0.7rem; border-radius: 999px;
+    background: var(--label-bg); color: var(--label-teks);
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.adm-titik-live { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--biru); }
+.adm-judul h1 { margin-top: 0.4rem; font-size: 1.5rem; font-weight: 800; }
+.adm-judul-teks { margin: 0.2rem auto 0; max-width: 28rem; font-size: 0.85rem; color: var(--teks-redup); }
+
+/* ---------- Filter ---------- */
+.adm-filter { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; }
+.adm-filter button {
+    padding: 0.55rem 1.1rem; border: none; border-radius: 999px;
+    background: var(--kartu); color: var(--teks);
+    font-size: 0.85rem; font-weight: 700; box-shadow: var(--bayangan);
+}
+.adm-filter button.aktif { background: var(--biru); color: #fff; }
+
+/* ---------- Ringkasan ---------- */
+.adm-ringkas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1rem; }
+.adm-ringkas-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.7rem 0.8rem; border-radius: var(--radius-kecil); background: var(--biru-muda);
+}
+.adm-ringkas-ikon {
+    display: grid; place-items: center; width: 2.2rem; height: 2.2rem;
+    border-radius: 10px; background: var(--kartu); color: var(--biru);
+}
+.adm-label-kecil { font-size: 0.7rem; color: var(--teks-redup); }
+.adm-ringkas-nilai { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+.adm-per-jam { font-size: 0.75rem; font-weight: 600; color: var(--teks-redup); }
+
+/* ---------- Daftar bilik ---------- */
+.adm-daftar { display: grid; gap: 0.9rem; }
+.adm-kartu {
+    padding: 0.7rem; border-radius: var(--radius-kartu);
+    background: var(--kartu); box-shadow: var(--bayangan);
+}
+.adm-kartu-isi {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.7rem; border-radius: var(--radius-kecil); background: var(--biru-muda);
+}
+.adm-kartu-ikon {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 2.4rem; height: 2.4rem; border-radius: 10px;
+    background: var(--kartu); color: var(--teks-redup);
+}
+.adm-kartu-info { flex: 1; min-width: 0; }
+.adm-kartu-nama { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 1rem; font-weight: 800; }
+.adm-tag {
+    padding: 0.05rem 0.45rem; border-radius: 6px;
+    background: var(--label-bg); color: var(--label-teks);
+    font-size: 0.62rem; font-weight: 700;
+}
+.adm-kartu-status {
+    display: flex; align-items: center; gap: 0.35rem;
+    font-size: 0.75rem; font-weight: 600; color: var(--biru);
+}
+.adm-titik { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--biru); }
+.adm-kartu-kanan { display: grid; gap: 0.25rem; justify-items: end; text-align: right; }
+.adm-kartu-stik { font-size: 0.7rem; color: var(--teks-redup); }
+.adm-kartu-tarif {
+    padding: 0.15rem 0.6rem; border-radius: 8px;
+    background: var(--label-bg); color: var(--label-teks);
+    font-size: 0.8rem; font-weight: 800;
+}
+
+.adm-btn-booking {
+    display: flex; justify-content: center; align-items: center; gap: 0.4rem;
+    margin-top: 0.6rem; padding: 0.8rem; border-radius: var(--radius-kecil);
+    background: var(--biru); color: #fff;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em;
+    transition: background-color 0.15s;
+}
+.adm-btn-booking:hover { background: var(--biru-gelap); }
+
+.adm-kosong { padding: 1.5rem; text-align: center; font-size: 0.85rem; color: var(--teks-redup); }
+
+/* ---------- Navigasi bawah ---------- */
+.adm-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: var(--kartu); border-top: 1px solid #e6e9f5;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+.adm-nav-isi { display: flex; justify-content: space-around; max-width: 960px; margin: 0 auto; padding: 0.4rem 0.5rem; }
+.adm-nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+    min-width: 4.2rem; padding: 0.35rem 0.7rem; border-radius: 12px;
+    font-size: 0.7rem; font-weight: 600; color: var(--teks);
+}
+.adm-nav-item.aktif { background: var(--biru-muda); color: var(--biru); }
+
+@media (min-width: 640px) {
+    .adm-daftar { grid-template-columns: 1fr 1fr; }
+}
+
+/* =====================================================================
+   HALAMAN HOME (admin/index.php)
+   ===================================================================== */
+.adm-filter.kiri { justify-content: flex-start; }
+
+.adm-stasiun {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.8rem; margin-bottom: 0.8rem;
+    border-radius: var(--radius-kartu); background: var(--biru-muda);
+}
+.adm-stasiun-ikon {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 2.4rem; height: 2.4rem; border-radius: 10px;
+    background: var(--kartu); color: var(--biru);
+}
+.adm-stasiun-isi { flex: 1; min-width: 0; }
+.adm-stasiun-nama { font-size: 1rem; font-weight: 800; line-height: 1.3; }
+.adm-stasiun-alamat { display: flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: var(--teks-redup); }
+.adm-live {
+    padding: 0.15rem 0.6rem; border-radius: 999px;
+    background: var(--kartu); color: #1e9e5a;
+    font-size: 0.72rem; font-weight: 700;
+}
+
+.adm-statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1rem; }
+.adm-stat {
+    padding: 0.6rem 0.4rem; text-align: center;
+    border-radius: var(--radius-kecil); background: var(--kartu); box-shadow: var(--bayangan);
+}
+.adm-stat-angka { font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
+.adm-stat-angka.biru  { color: var(--biru); }
+.adm-stat-angka.hijau { color: #1e9e5a; }
+.adm-stat-angka.redup { color: var(--teks-redup); }
+
+.adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+.adm-bilik {
+    padding: 0.8rem; border-radius: var(--radius-kartu);
+    background: var(--kartu); box-shadow: var(--bayangan); text-align: center;
+}
+.adm-bilik-atas { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.adm-bilik-atas h2 { font-size: 1rem; font-weight: 800; }
+.adm-lampu { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #1e9e5a; }
+.adm-lampu.dipakai { background: #d93636; }
+.adm-lampu.dipesan { background: #e8a317; }
+.adm-bilik-gambar {
+    display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 auto 0.4rem;
+    border-radius: 12px; background: var(--biru-muda); color: var(--biru);
+}
+.adm-bilik-konsol { font-size: 0.85rem; font-weight: 800; }
+.adm-bilik-status { font-size: 0.72rem; color: #1e9e5a; }
+.adm-bilik-bawah { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; }
+.adm-bilik-tarif { font-size: 0.72rem; color: var(--teks-redup); }
+.adm-gigi {
+    display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
+    border: none; border-radius: 8px; background: var(--biru-muda); color: var(--teks-redup);
+}
+.adm-gigi:hover { background: var(--label-bg); color: var(--biru); }
+.adm-grid .adm-kosong { grid-column: 1 / -1; }
+
+.adm-tips {
+    display: flex; gap: 0.7rem; padding: 0.9rem;
+    border-radius: var(--radius-kartu); background: var(--biru-muda);
+}
+.adm-tips-ikon {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 2rem; height: 2rem; border-radius: 50%; background: var(--kartu); color: var(--biru);
+}
+.adm-tips h2 { font-size: 0.9rem; font-weight: 800; }
+.adm-tips p { font-size: 0.78rem; color: var(--teks-redup); }
+
+@media (min-width: 640px) {
+    .adm-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* =====================================================================
+   HALAMAN DIPESAN (admin/dipesan.php)
+   ===================================================================== */
+.adm-sesi-wadah {
+    padding: 0.7rem; border-radius: var(--radius-kartu);
+    background: var(--kartu); box-shadow: var(--bayangan);
+}
+.adm-sesi-daftar { display: grid; gap: 0.6rem; }
+.adm-sesi {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.7rem; border-radius: var(--radius-kecil); background: var(--biru-muda);
+}
+.adm-sesi-info { flex: 1; min-width: 0; }
+.adm-sesi-nama { display: flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: var(--teks-redup); }
+.adm-sesi-jam {
+    padding: 0.15rem 0.6rem; border-radius: 8px;
+    background: var(--label-bg); color: var(--biru-tua);
+    font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+}
+.adm-sesi-info-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    margin-top: 0.7rem; padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-kecil); background: var(--biru-muda);
+    font-size: 0.75rem; color: var(--teks-redup);
+}
+.adm-sync { font-weight: 700; color: var(--biru); white-space: nowrap; }
+
+@media (min-width: 640px) {
+    .adm-sesi-daftar { grid-template-columns: 1fr 1fr; }
+}
+
+/* =====================================================================
+   HALAMAN DIPAKAI (admin/dipakai.php)
+   ===================================================================== */
+.adm-jml {
+    display: inline-block; min-width: 1.2rem; margin-left: 0.2rem; padding: 0 0.35rem;
+    border-radius: 999px; background: var(--label-bg); color: var(--label-teks);
+    font-size: 0.68rem; text-align: center;
+}
+.adm-filter button.aktif .adm-jml { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+.adm-kartu-jam { display: flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: var(--teks-redup); }
+.adm-sisa {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.8rem; font-weight: 800; color: var(--biru);
+}
+.adm-sisa.mendesak { color: #c62828; }
+.adm-titik-merah { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #c62828; }
+
+.adm-okupansi {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem;
+    margin-top: 1rem; padding: 0.9rem;
+    border-radius: var(--radius-kartu); background: var(--biru-muda);
+}
+.adm-okupansi-ikon {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 2.2rem; height: 2.2rem; border-radius: 10px; background: var(--kartu); color: var(--biru);
+}
+.adm-okupansi-isi { flex: 1; min-width: 9rem; }
+.adm-okupansi-isi h2 { font-size: 0.95rem; font-weight: 800; }
+.adm-okupansi-isi p { font-size: 0.72rem; color: var(--teks-redup); }
+.adm-bar { flex: 0 0 5rem; height: 0.4rem; border-radius: 999px; background: var(--label-bg); overflow: hidden; }
+.adm-bar span { display: block; height: 100%; border-radius: 999px; background: var(--biru); }
+
+/* warna teks status di kartu Home */
+.adm-bilik-status.dipakai { color: #c62828; }
+.adm-bilik-status.dipesan { color: #b7791f; }
+
+
+/* ===== LOGIN ADMIN ===== */
+.halaman-login { min-height: 100vh; display: flex; }
+.login-wrap { width: 100%; max-width: 420px; margin: auto; padding: 24px 16px; }
+.login-brand { text-align: center; margin-bottom: 24px; }
+.login-logo { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: var(--radius-kecil); background: var(--biru); margin-bottom: 12px; }
+.login-logo img { filter: brightness(0) invert(1); }
+.login-brand h1 { font-size: 22px; font-weight: 800; }
+.login-brand p { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--biru); }
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+.login-btn { width: 100%; padding: 14px; border: 0; border-radius: 999px; background: var(--biru); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.login-btn:hover { background: var(--biru-gelap); }
+.login-error { background: #fdecec; color: #b42318; border-radius: var(--radius-kecil); padding: 10px 14px; font-size: 13px; font-weight: 600; }
+.login-balik { display: block; text-align: center; margin-top: 20px; font-size: 13px; color: var(--teks-redup); }

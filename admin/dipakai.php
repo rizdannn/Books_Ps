@@ -1,0 +1,111 @@
+<?php
+require __DIR__ . '/../includes/admin-auth.php';
+wajib_login();
+require_once __DIR__ . '/../includes/koneksi.php';
+require_once __DIR__ . '/../includes/fungsi.php';
+
+$page_title = "Bilik Terpakai";
+$nav_aktif  = "dipakai";
+$auto_refresh = 30;   // muat ulang otomatis tiap 30 detik (butuh baris meta di admin-header.php)
+include __DIR__ . '/../includes/admin-header.php';
+
+$pdo = db();
+$total_bilik = count(ambilBilik($pdo));
+
+// Data dari database: reservasi yang jam sekarangnya masuk ke jadwal (sesi berjalan)
+$jamSekarang = (int) date('G');
+$menitNow    = menitSekarang();
+$dipakai = [];
+foreach (ambilSesiHariIni($pdo) as $s) {
+    if ($s['jam_mulai'] > $jamSekarang) continue;      // belum mulai -> halaman Dipesan
+    preg_match('/\d+/', $s['bilik'], $m);
+    $dipakai[] = [
+        'nomor'      => (int) $m[0],
+        'konsol'     => $s['konsol'],
+        'tag'        => $s['konsol'] === 'ps5' ? 'PRO' : '',
+        'mulai'      => kodeJam($s['jam_mulai']),
+        'selesai'    => kodeJam($s['jam_selesai']),
+        'sisa_menit' => max(0, $s['jam_selesai'] * 60 - $menitNow),
+    ];
+}
+usort($dipakai, fn($a, $b) => $a['sisa_menit'] <=> $b['sisa_menit']);   // yang paling cepat habis di atas
+
+function format_sisa($menit) {
+    if ($menit >= 60) return floor($menit / 60) . 'j ' . ($menit % 60) . 'm';
+    return $menit . 'm';
+}
+
+$jumlah_semua = count($dipakai);
+$jumlah_ps4   = count(array_filter($dipakai, fn($d) => $d['konsol'] === 'ps4'));
+$jumlah_ps5   = count(array_filter($dipakai, fn($d) => $d['konsol'] === 'ps5'));
+$siap         = $total_bilik - $jumlah_semua;
+$persen       = $total_bilik > 0 ? round($jumlah_semua / $total_bilik * 100) : 0;
+?>
+
+        <!-- ===== Judul halaman ===== -->
+        <section class="adm-judul">
+            <p class="adm-chip-live"><span class="adm-titik-live" aria-hidden="true"></span>LIVE MONITORING</p>
+            <h1>Bilik Terpakai</h1>
+            <p class="adm-judul-teks">Pantau durasi rental bilik yang sedang aktif</p>
+        </section>
+
+        <!-- ===== Filter konsol (dengan jumlah) ===== -->
+        <nav class="adm-filter" aria-label="Filter konsol">
+            <button type="button" class="aktif" data-filter="semua">Semua PS <span class="adm-jml"><?php echo $jumlah_semua; ?></span></button>
+            <button type="button" data-filter="ps4">PS 4 <span class="adm-jml"><?php echo $jumlah_ps4; ?></span></button>
+            <button type="button" data-filter="ps5">PS 5 <span class="adm-jml"><?php echo $jumlah_ps5; ?></span></button>
+        </nav>
+
+        <!-- ===== Daftar bilik terpakai ===== -->
+        <section class="adm-daftar" aria-label="Daftar bilik terpakai">
+            <?php foreach ($dipakai as $d):
+                $mendesak = $d['sisa_menit'] <= 10;
+                $nama = 'Bilik ' . $d['nomor'];
+            ?>
+            <article class="adm-kartu" data-konsol="<?php echo $d['konsol']; ?>">
+                <div class="adm-kartu-isi">
+                    <span class="adm-kartu-ikon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.5 7A3 3 0 0 0 4.2 19a3 3 0 0 0 2.4-1.2L8 16h8l1.4 1.8a3 3 0 0 0 2.4 1.2 3 3 0 0 0 2.9-3.8l-1.5-7A4 4 0 0 0 17.3 5z"/></svg>
+                    </span>
+                    <div class="adm-kartu-info">
+                        <h2 class="adm-kartu-nama">
+                            <?php echo $nama; ?> – <?php echo strtoupper($d['konsol']); ?>
+                            <?php if ($d['tag'] !== ''): ?><span class="adm-tag"><?php echo htmlspecialchars($d['tag']); ?></span><?php endif; ?>
+                        </h2>
+                        <p class="adm-kartu-jam">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <?php echo $d['mulai']; ?> - <?php echo $d['selesai']; ?>
+                        </p>
+                    </div>
+                    <div class="adm-kartu-kanan">
+                        <span class="adm-sisa<?php echo $mendesak ? ' mendesak' : ''; ?>">
+                            <?php if ($mendesak): ?><span class="adm-titik-merah" aria-hidden="true"></span><?php endif; ?>
+                            Sisa <?php echo format_sisa($d['sisa_menit']); ?>
+                        </span>
+                        <span class="adm-kartu-stik">Meja #<?php echo str_pad($d['nomor'], 2, '0', STR_PAD_LEFT); ?></span>
+                    </div>
+                </div>
+                <a class="adm-btn-booking" href="#" aria-label="Kelola <?php echo $nama; ?>">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    BOOKING / KELOLA
+                </a>
+            </article>
+            <?php endforeach; ?>
+            <p class="adm-kosong" id="adm-kosong"<?php echo $dipakai ? ' hidden' : ''; ?>>Tidak ada bilik terpakai untuk kategori ini.</p>
+        </section>
+
+        <!-- ===== Okupansi ===== -->
+        <section class="adm-okupansi" aria-label="Okupansi">
+            <span class="adm-okupansi-ikon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>
+            </span>
+            <div class="adm-okupansi-isi">
+                <h2>Total Okupansi: <?php echo $jumlah_semua; ?>/<?php echo $total_bilik; ?></h2>
+                <p><?php echo $siap; ?> Bilik Siap Disewakan</p>
+            </div>
+            <div class="adm-bar" role="progressbar" aria-valuenow="<?php echo $persen; ?>" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: <?php echo $persen; ?>%"></span>
+            </div>
+        </section>
+
+<?php include __DIR__ . '/../includes/admin-nav.php'; ?>

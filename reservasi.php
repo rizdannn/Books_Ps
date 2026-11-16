@@ -1,4 +1,15 @@
 <?php
+require_once __DIR__ . '/includes/koneksi.php';
+require_once __DIR__ . '/includes/fungsi.php';
+
+// Bilik yang dipilih harus ada di database; kalau tidak, kembali ke daftar bilik
+$bilik = ambilBilik(db(), null, $_GET['bilik'] ?? '')[0] ?? null;
+if (!$bilik) {
+    header('Location: index.php');
+    exit;
+}
+$tersedia = !$bilik['dipakai_sekarang'];
+
 $page_title     = "Form Reservasi";
 $tombol_kembali = "index.php";      // tombol panah kiri di header
 include __DIR__ . '/includes/header.php';
@@ -13,7 +24,7 @@ include __DIR__ . '/includes/header.php';
                         <img src="<?php echo $base; ?>assets/img/controller-ps4.svg" alt="" width="16" height="16">
                         <span id="label-konsol">PS4</span>
                     </span>
-                    <span class="status"><span class="titik" aria-hidden="true"></span>Tersedia Sekarang</span>
+                    <span class="status<?php echo $tersedia ? '' : ' penuh'; ?>"><span class="titik" aria-hidden="true"></span><?php echo $tersedia ? 'Tersedia Sekarang' : 'Tidak Tersedia Sekarang'; ?></span>
                 </div>
 
                 <div class="foto-bilik">
@@ -31,6 +42,9 @@ include __DIR__ . '/includes/header.php';
                         <p class="harga-biru"><span id="tarif-bilik">Rp 10.000</span> <span class="per-jam">/ jam</span></p>
                     </div>
                 </div>
+                <?php if ($bilik['jadwal']): ?>
+                <p class="jadwal-terisi">Terisi hari ini: <?php echo h(teksJadwal($bilik['jadwal'])); ?></p>
+                <?php endif; ?>
             </section>
 
             <!-- ===== Deskripsi ===== -->

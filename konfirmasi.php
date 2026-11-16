@@ -1,14 +1,32 @@
 <?php
+require_once __DIR__ . '/includes/koneksi.php';
+require_once __DIR__ . '/includes/fungsi.php';
+
+// Tiket dibaca dari database memakai kode reservasi di alamat: konfirmasi.php?kode=BPS-20261102-A3F9C1
+$kode = strtoupper(trim($_GET['kode'] ?? ''));
+$r = null;
+if (preg_match('/^BPS-\d{8}-[0-9A-F]{6}$/', $kode)) {
+    $st = db()->prepare(
+        'SELECT r.*, b.nama AS bilik, b.konsol
+         FROM reservasi r JOIN bilik b ON b.id = r.bilik_id
+         WHERE r.kode = :kode'
+    );
+    $st->execute([':kode' => $kode]);
+    $r = $st->fetch() ?: null;
+}
+if (!$r) {
+    header('Location: index.php');
+    exit;
+}
+
+$nama_konsol = ['ps4' => 'PS 4 Slim (2 Stick)', 'ps5' => 'PS 5 Pro (2 Stick)'];
+
 $page_title     = "Tiket Reservasi";
-$tombol_kembali = "booking.php";      // panah kiri: kembali ke form booking (data bilik dibawa JavaScript)
+$tombol_kembali = "index.php";      // panah kiri: kembali ke daftar bilik
 include __DIR__ . '/includes/header.php';
 ?>
 
-        <!--
-            Isi tiket diambil dari alamat (dikirim oleh form booking.php), contoh:
-            konfirmasi.php?bilik=Bilik+01&konsol=ps4&nama=Budi&tanggal=2026-10-14&jam=14.00&durasi=2&selesai=16.00&total=20000
-            Kalau halaman dibuka langsung, isi bawaan di bawah ini yang tampil.
-        -->
+        <!-- Isi tiket dibaca dari database (tabel reservasi) lewat kode di alamat. -->
         <div class="tiket-halaman" id="halaman-konfirmasi">
 
             <!-- ===== Tanda berhasil ===== -->
@@ -36,7 +54,7 @@ include __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="kotak-kode">
-                        <span class="kode-teks"><span class="pagar">#</span><span id="kode-reservasi">BPS-20261014-0000</span></span>
+                        <span class="kode-teks"><span class="pagar">#</span><span id="kode-reservasi"><?php echo h($r['kode']); ?></span></span>
                         <button type="button" class="btn-salin" id="btn-salin">
                             <img src="<?php echo $base; ?>assets/img/salin.svg" alt="" width="16" height="16">
                             <span id="teks-salin">Salin</span>
@@ -58,27 +76,27 @@ include __DIR__ . '/includes/header.php';
 
                     <div class="baris-detail">
                         <span class="detail-label"><img src="<?php echo $base; ?>assets/img/pintu.svg" alt="" width="18" height="18">Bilik</span>
-                        <strong id="tiket-bilik">Bilik 01</strong>
+                        <strong id="tiket-bilik"><?php echo h($r['bilik']); ?></strong>
                     </div>
                     <div class="baris-detail">
                         <span class="detail-label"><img src="<?php echo $base; ?>assets/img/gamepad-abu.svg" alt="" width="18" height="18">Konsol</span>
-                        <strong id="tiket-konsol">PS 4 Slim (2 Stick)</strong>
+                        <strong id="tiket-konsol"><?php echo h($nama_konsol[$r['konsol']] ?? $r['konsol']); ?></strong>
                     </div>
                     <div class="baris-detail">
                         <span class="detail-label"><img src="<?php echo $base; ?>assets/img/kalender.svg" alt="" width="18" height="18">Tanggal</span>
-                        <strong id="tiket-tanggal">14-10-2026</strong>
+                        <strong id="tiket-tanggal"><?php echo h(date('d-m-Y', strtotime($r['tanggal']))); ?></strong>
                     </div>
                     <div class="baris-detail">
                         <span class="detail-label"><img src="<?php echo $base; ?>assets/img/jam-abu.svg" alt="" width="18" height="18">Jam Main</span>
-                        <strong id="tiket-jam">14.00 - 16.00 WIB</strong>
+                        <strong id="tiket-jam"><?php echo kodeJam((int) $r['jam_mulai']); ?> - <?php echo kodeJam((int) $r['jam_selesai']); ?> WIB</strong>
                     </div>
                     <div class="baris-detail">
                         <span class="detail-label"><img src="<?php echo $base; ?>assets/img/timer.svg" alt="" width="18" height="18">Durasi Main</span>
-                        <strong class="biru" id="tiket-durasi">2 Jam</strong>
+                        <strong class="biru" id="tiket-durasi"><?php echo (int) $r['durasi']; ?> Jam</strong>
                     </div>
                     <div class="baris-detail">
                         <span class="detail-label"><img src="<?php echo $base; ?>assets/img/orang.svg" alt="" width="18" height="18">Atas Nama</span>
-                        <strong id="tiket-nama">Pelanggan Setia</strong>
+                        <strong id="tiket-nama"><?php echo h($r['nama']); ?></strong>
                     </div>
 
                     <div class="kotak-total">
@@ -86,7 +104,7 @@ include __DIR__ . '/includes/header.php';
                             <p class="total-label">Total Biaya Rental</p>
                             <p class="total-bayar">Bayar di Tempat (Kasir)</p>
                         </div>
-                        <p class="total-angka-tiket" id="tiket-total">Rp 20.000</p>
+                        <p class="total-angka-tiket" id="tiket-total"><?php echo h(formatRupiah((int) $r['total'])); ?></p>
                     </div>
                 </div>
             </section>

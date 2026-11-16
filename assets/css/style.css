@@ -1409,3 +1409,52 @@ button {
         background: #fff;
     }
 }
+
+/* =====================================================================
+   STATUS "TIDAK TERSEDIA" & PESAN ERROR (tambahan backend)
+   ===================================================================== */
+.status.penuh {
+    background-color: #fde8e8;
+    color: #b3261e;
+}
+
+.status.penuh .titik {
+    background-color: #b3261e;
+}
+
+.bilik.penuh .bilik-gambar {
+    opacity: 0.55;
+}
+
+/* jam yang sudah dipesan, tampil di bawah tarif */
+.jadwal-terisi {
+    margin-top: 0.5rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: #b3261e;
+}
+
+/* tombol untuk bilik yang sedang tidak tersedia: tetap bisa pilih jam lain */
+.btn-pilih.lain {
+    background-color: var(--label-bg);
+    color: var(--label-teks);
+}
+
+.btn-pilih.lain:hover {
+    background-color: #d5dcf8;
+}
+
+.kotak-error {
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-kecil);
+    background-color: #fde8e8;
+    color: #b3261e;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.btn-konfirmasi:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
