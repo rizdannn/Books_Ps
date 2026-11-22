@@ -1,6 +1,7 @@
 <?php
 // proses-booking.php - menerima form booking (POST), memeriksa ulang di server,
 // menyimpan ke database, lalu mengarahkan ke tiket.
+require_once __DIR__ . '/includes/admin-auth.php';   // untuk session & cek admin
 require_once __DIR__ . '/includes/koneksi.php';
 require_once __DIR__ . '/includes/fungsi.php';
 
@@ -29,7 +30,8 @@ if (!preg_match('/^(\d{2})\.00$/', $jamTeks, $m))  kembaliKeForm($namaBilik, 'ja
 
 $mulai   = (int) $m[1];
 $selesai = $mulai + $durasi;
-$awal    = max(JAM_BUKA, (int) date('G') + 1);     // tidak boleh jam yang sudah lewat
+// Pelanggan: mulai paling cepat jam berikutnya. Kasir (booking dari admin): boleh jam sekarang.
+$awal    = max(JAM_BUKA, (int) date('G') + (kembali_ke_admin() ? 0 : 1));
 if ($mulai < $awal || $selesai > JAM_TUTUP)        kembaliKeForm($namaBilik, 'jam');
 
 $tanggal = date('Y-m-d');                          // booking HANYA hari ini (tanggal dari server)

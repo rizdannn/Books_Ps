@@ -116,6 +116,17 @@ function infoBilik(array $b): array {
     ];
 }
 
+// Durasi terpanjang (jam, maks 4) yang bisa dimulai SEKARANG di bilik ini.
+// 0 = tidak bisa: bilik sedang dipakai, di luar jam buka, atau booking berikutnya terlalu dekat.
+// $b = satu baris hasil ambilBilik()
+function maksDurasiSekarang(array $b): int {
+    $jam = (int) date('G');
+    if ($b['dipakai_sekarang'] || $jam < JAM_BUKA || $jam >= JAM_TUTUP) return 0;
+    $batas = JAM_TUTUP - $jam;
+    if ($b['jadwal']) $batas = min($batas, $b['jadwal'][0][0] - $jam);   // jangan menabrak booking berikutnya
+    return max(0, min(4, $batas));
+}
+
 // "Bilik 03" -> "Bilik 3" (tampilan admin)
 function namaPendek(string $nama): string {
     return preg_replace_callback('/\d+/', fn($m) => (string) (int) $m[0], $nama);

@@ -1,6 +1,11 @@
 <?php
+require_once __DIR__ . '/includes/admin-auth.php';   // untuk session & cek admin
 require_once __DIR__ . '/includes/koneksi.php';
 require_once __DIR__ . '/includes/fungsi.php';
+
+// Tujuan tombol kembali / selesai: admin kalau booking dibuat dari halaman admin
+$dari_admin = kembali_ke_admin();
+$tujuan     = $dari_admin ? 'admin/tersedia.php' : 'index.php';
 
 // Tiket dibaca dari database memakai kode reservasi di alamat: konfirmasi.php?kode=BPS-20261102-A3F9C1
 $kode = strtoupper(trim($_GET['kode'] ?? ''));
@@ -22,7 +27,7 @@ if (!$r) {
 $nama_konsol = ['ps4' => 'PS 4 Slim (2 Stick)', 'ps5' => 'PS 5 Pro (2 Stick)'];
 
 $page_title     = "Tiket Reservasi";
-$tombol_kembali = "index.php";      // panah kiri: kembali ke daftar bilik
+$tombol_kembali = $tujuan;          // panah kiri: admin atau daftar bilik
 include __DIR__ . '/includes/header.php';
 ?>
 
@@ -120,9 +125,9 @@ include __DIR__ . '/includes/header.php';
 
             <!-- ===== Tombol ===== -->
             <div class="aksi-tiket">
-                <a class="btn-selesai" href="<?php echo $base; ?>index.php">
+                <a class="btn-selesai" href="<?php echo $base . $tujuan; ?>">
                     <img src="<?php echo $base; ?>assets/img/cek-putih.svg" alt="" width="18" height="18">
-                    Konfirmasi &amp; Selesai
+                    <?php echo $dari_admin ? 'Selesai &amp; Kembali ke Admin' : 'Konfirmasi &amp; Selesai'; ?>
                 </a>
 
                 <div class="aksi-dua">

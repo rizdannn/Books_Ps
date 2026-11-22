@@ -18,6 +18,15 @@ function wajib_login(): void {
         header('Location: login.php');
         exit;
     }
+    // Admin sudah kembali ke dashboard -> hapus penanda "booking dari admin"
+    unset($_SESSION['dari_admin']);
+}
+
+// True kalau booking ini dimulai dari halaman admin (tombol BOOKING di tersedia.php).
+// Dipakai halaman pelanggan (booking.php, konfirmasi.php) untuk mengarahkan tombol
+// kembali / selesai ke admin, bukan ke halaman pelanggan.
+function kembali_ke_admin(): bool {
+    return admin_sudah_login() && !empty($_SESSION['dari_admin']);
 }
 function csrf_token(): string {
     if (empty($_SESSION['csrf'])) {

@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/fungsi.php';
 
 $page_title = "Bilik Tersedia";
 $nav_aktif  = "tersedia";
+$body_class = "adm-tersedia";   // tema tampilan khusus halaman ini (lihat bagian akhir admin.css)
 $auto_refresh = 30;   // muat ulang otomatis tiap 30 detik (butuh baris meta di admin-header.php)
 include __DIR__ . '/../includes/admin-header.php';
 
@@ -14,6 +15,10 @@ $bilik_tersedia = [];
 foreach (ambilBilik(db()) as $b) {
     if (statusBilik($b) === 'dipakai') continue;
     $info = infoBilik($b);
+    // durasi maksimal "Mulai Sekarang": maks 4 jam, tidak melewati jam tutup / booking berikutnya
+    $batas = JAM_TUTUP;
+    if ($b['jadwal']) $batas = min($batas, $b['jadwal'][0][0]);
+    $maks  = (int) date('G') < JAM_BUKA ? 0 : max(0, min(4, $batas - (int) date('G')));
     $bilik_tersedia[] = [
         'nama'   => namaPendek($b['nama']),
         'kode'   => $b['nama'],                     // contoh "Bilik 01" (dipakai di link booking)
@@ -23,11 +28,23 @@ foreach (ambilBilik(db()) as $b) {
         'jumlah' => $info['jumlah'],
         'tag'    => $info['tag'],
         'berikut' => $b['jadwal'] ? kodeJam($b['jadwal'][0][0]) : '',   // jam booking berikutnya (kalau ada)
+        'maks'   => $maks,
     ];
 }
 
 $jumlah    = count($bilik_tersedia);
 $tarif_min = $bilik_tersedia ? min(array_column($bilik_tersedia, 'tarif')) : 0;
+
+$pesan_error = [
+    'csrf'    => 'Sesi form sudah kedaluwarsa. Muat ulang halaman lalu coba lagi.',
+    'nama'    => 'Nama pelanggan terlalu panjang (maksimal 60 karakter).',
+    'durasi'  => 'Durasi tidak valid.',
+    'jam'     => 'Saat ini di luar jam operasional, atau waktu tidak cukup untuk durasi itu.',
+    'bilik'   => 'Bilik tidak ditemukan.',
+    'bentrok' => 'Bilik ini sudah dipesan pada jam tersebut. Pilih durasi lebih singkat atau bilik lain.',
+    'server'  => 'Terjadi gangguan saat memulai sesi. Coba lagi sebentar lagi.',
+];
+$error = $pesan_error[$_GET['error'] ?? ''] ?? null;
 ?>
 
         <!-- ===== Judul halaman ===== -->
@@ -36,6 +53,10 @@ $tarif_min = $bilik_tersedia ? min(array_column($bilik_tersedia, 'tarif')) : 0;
             <h1>Bilik Tersedia</h1>
             <p class="adm-judul-teks">Kelola dan pilih bilik santai yang siap dimainkan langsung oleh pelanggan.</p>
         </section>
+
+        <?php if ($error): ?>
+        <div class="kotak-error" role="alert"><?php echo htmlspecialchars($error); ?></div>
+        <?php endif; ?>
 
         <!-- ===== Filter konsol ===== -->
         <nav class="adm-filter" aria-label="Filter konsol">
@@ -86,6 +107,28 @@ $tarif_min = $bilik_tersedia ? min(array_column($bilik_tersedia, 'tarif')) : 0;
                         <span class="adm-kartu-tarif">Rp <?php echo $b['tarif'] / 1000; ?>k</span>
                     </div>
                 </div>
+
+                <!-- Mulai Sekarang: sesi langsung jalan dari jam sekarang (diproses admin/proses-mulai.php) -->
+                <form class="adm-mulai" action="<?php echo $base; ?>admin/proses-mulai.php" method="post">
+                    <input type="hidden" name="csrf" value="<?php echo csrf_token(); ?>">
+                    <input type="hidden" name="bilik" value="<?php echo htmlspecialchars($b['kode']); ?>">
+                    <input type="text" class="adm-input-nama" name="nama" maxlength="60" autocomplete="off"
+                           placeholder="Nama pelanggan (opsional)" aria-label="Nama pelanggan (opsional)"<?php echo $b['maks'] < 1 ? ' disabled' : ''; ?>>
+                    <div class="adm-mulai-baris">
+                        <select class="adm-pilih-durasi" name="durasi" aria-label="Durasi"<?php echo $b['maks'] < 1 ? ' disabled' : ''; ?>>
+                            <?php if ($b['maks'] < 1): ?>
+                            <option value="">-</option>
+                            <?php else: for ($d = 1; $d <= $b['maks']; $d++): ?>
+                            <option value="<?php echo $d; ?>"><?php echo $d; ?> Jam</option>
+                            <?php endfor; endif; ?>
+                        </select>
+                        <button type="submit" class="adm-btn-mulai"<?php echo $b['maks'] < 1 ? ' disabled' : ''; ?>>Mulai Sekarang</button>
+                    </div>
+                    <?php if ($b['maks'] < 1): ?>
+                    <p class="adm-mulai-info">Belum bisa mulai sekarang (di luar jam buka atau ada booking di jam berikutnya).</p>
+                    <?php endif; ?>
+                </form>
+
                 <a class="adm-btn-booking"
                    href="<?php echo $base; ?>booking.php?bilik=<?php echo urlencode($b['kode']); ?>&amp;konsol=<?php echo $b['konsol']; ?>&amp;tarif=<?php echo $b['tarif']; ?>">
                     BOOKING

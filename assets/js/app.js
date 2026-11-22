@@ -94,7 +94,7 @@ function initBooking() {
 
     // tombol kembali (panah kiri) membawa data bilik yang sama
     const kembali = document.querySelector(".btn-kembali");
-    if (kembali) kembali.href = kembali.href.split("?")[0] + "?bilik=" + encodeURIComponent(nama) +
+    if (kembali && form.dataset.dariAdmin !== "1") kembali.href = kembali.href.split("?")[0] + "?bilik=" + encodeURIComponent(nama) +
         "&konsol=" + kodeKonsol + "&tarif=" + tarif;
 
     // ---------- 2. Elemen yang dipakai ----------
@@ -122,7 +122,8 @@ function initBooking() {
     function isiJamMulai() {
         const durasi     = durasiTerpilih();
         const sebelumnya = parseInt(jamSelect.value, 10);   // pilihan sebelumnya (NaN kalau kosong)
-        const awal       = Math.max(JAM_BUKA, jamSekarang + 1);
+        // pelanggan: mulai jam berikutnya; kasir (dari admin): boleh jam sekarang
+        const awal       = Math.max(JAM_BUKA, jamSekarang + (form.dataset.dariAdmin === "1" ? 0 : 1));
         const akhir      = JAM_TUTUP - durasi;
 
         const tersedia = [];

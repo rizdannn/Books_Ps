@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/fungsi.php';
 
 $page_title = "Beranda";
 $nav_aktif  = "home";
+$body_class = "adm-home";   // tema tampilan khusus halaman ini (lihat bagian akhir admin.css)
 $auto_refresh = 30;   // muat ulang otomatis tiap 30 detik (butuh baris meta di admin-header.php)
 include __DIR__ . '/../includes/admin-header.php';
 

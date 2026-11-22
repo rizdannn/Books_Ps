@@ -1,6 +1,14 @@
 <?php
+require_once __DIR__ . '/includes/admin-auth.php';   // untuk session & cek admin
 require_once __DIR__ . '/includes/koneksi.php';
 require_once __DIR__ . '/includes/fungsi.php';
+
+// Kalau datang dari tombol BOOKING di halaman admin (dan memang sedang login admin),
+// simpan penanda di session supaya tombol kembali & halaman tiket mengarah ke admin.
+if (($_GET['dari'] ?? '') === 'admin' && admin_sudah_login()) {
+    $_SESSION['dari_admin'] = true;
+}
+$dari_admin = kembali_ke_admin();
 
 // Data bilik dibaca dari database (bukan dari alamat), supaya tarif tidak bisa diubah-ubah
 $bilik = ambilBilik(db(), null, $_GET['bilik'] ?? '')[0] ?? null;
@@ -19,7 +27,7 @@ $pesan_error = [
 $error = $pesan_error[$_GET['error'] ?? ''] ?? null;
 
 $page_title     = "Form Reservasi";
-$tombol_kembali = "reservasi.php";      // tombol panah kiri (JavaScript menambahkan data bilik ke link ini)
+$tombol_kembali = $dari_admin ? "admin/tersedia.php" : "reservasi.php";   // tombol panah kiri
 include __DIR__ . '/includes/header.php';
 ?>
 
@@ -29,6 +37,7 @@ include __DIR__ . '/includes/header.php';
             Data di atribut data-* dipakai app.js untuk membatasi pilihan jam.
         -->
         <form class="booking" id="form-booking" action="<?php echo $base; ?>proses-booking.php" method="post"
+              data-dari-admin="<?php echo $dari_admin ? '1' : '0'; ?>"
               data-bilik="<?php echo h($bilik['nama']); ?>"
               data-konsol="<?php echo h($bilik['konsol']); ?>"
               data-tarif="<?php echo (int) $bilik['tarif']; ?>"
@@ -126,6 +135,10 @@ include __DIR__ . '/includes/header.php';
                         </div>
                     </div>
                 </div>
+
+                <?php if ($dari_admin): ?>
+                <p class="bantuan">Mode kasir: jam mulai boleh jam sekarang (tarif dihitung jam penuh).</p>
+                <?php endif; ?>
 
                 <!-- Durasi -->
                 <fieldset class="field">
