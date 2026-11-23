@@ -100,7 +100,7 @@ $error = $pesan_error[$_GET['error'] ?? ''] ?? null;
                             <?php echo htmlspecialchars($b['nama']); ?> – <?php echo strtoupper($b['konsol']); ?>
                             <?php if ($b['tag'] !== ''): ?><span class="adm-tag"><?php echo htmlspecialchars($b['tag']); ?></span><?php endif; ?>
                         </h2>
-                        <p class="adm-kartu-status"><span class="adm-titik" aria-hidden="true"></span>Ready to play<?php if ($b['berikut'] !== ''): ?> · booking <?php echo $b['berikut']; ?><?php endif; ?></p>
+                        <p class="adm-kartu-status"><span class="adm-titik" aria-hidden="true"></span>Siap untuk digunakan<?php if ($b['berikut'] !== ''): ?> · booking <?php echo $b['berikut']; ?><?php endif; ?></p>
                     </div>
                     <div class="adm-kartu-kanan">
                         <span class="adm-kartu-stik"><?php echo htmlspecialchars($b['stik']); ?> x<?php echo $b['jumlah']; ?></span>

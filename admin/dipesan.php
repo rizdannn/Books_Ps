@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/fungsi.php';
 
 $page_title = "Bilik Dipesan";
 $nav_aktif  = "dipesan";
+$body_class = "adm-dipesan";   // tema tampilan khusus halaman ini (lihat bagian akhir admin.css)
 $auto_refresh = 30;   // muat ulang otomatis tiap 30 detik (butuh baris meta di admin-header.php)
 include __DIR__ . '/../includes/admin-header.php';
 
@@ -54,15 +55,16 @@ $jumlah = count($sesi);
                     <div class="adm-sesi-info">
                         <h2 class="adm-kartu-nama">
                             <?php echo htmlspecialchars($s['bilik']); ?>
-                            <span class="adm-tag"><?php echo $label_konsol[$s['konsol']]; ?></span>
+                            <span class="adm-tag adm-tag-<?php echo $s['konsol']; ?>"><?php echo $label_konsol[$s['konsol']]; ?></span>
                         </h2>
                         <p class="adm-sesi-nama">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                            <?php echo htmlspecialchars($s['pelanggan']); ?> (Booking)
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span class="adm-sesi-pelanggan"><?php echo htmlspecialchars($s['pelanggan']); ?></span>
+                            <span class="adm-sesi-jenis">(Booking)</span>
                         </p>
                     </div>
                     <div class="adm-kartu-kanan">
-                        <span class="adm-sesi-jam"><?php echo $jam($s['mulai']); ?> - <?php echo $jam($s['selesai']); ?></span>
+                        <span class="adm-sesi-jam"><?php echo $jam($s['mulai']); ?> – <?php echo $jam($s['selesai']); ?></span>
                         <span class="adm-kartu-stik"><?php echo $durasi; ?> Jam Sesi</span>
                     </div>
                 </article>
@@ -71,7 +73,14 @@ $jumlah = count($sesi);
             </div>
 
             <div class="adm-sesi-info-bar">
-                <span><?php echo $sesi ? 'Sesi berikutnya dimulai pada ' . $jam($sesi[0]['mulai']) : 'Belum ada sesi terjadwal'; ?></span>
+                <span class="adm-sesi-berikut">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <?php if ($sesi): ?>
+                    <span>Sesi berikutnya dimulai pada <strong><?php echo $jam($sesi[0]['mulai']); ?></strong></span>
+                    <?php else: ?>
+                    <span>Belum ada sesi terjadwal</span>
+                    <?php endif; ?>
+                </span>
                 <span class="adm-sync">Live Sync</span>
             </div>
         </section>

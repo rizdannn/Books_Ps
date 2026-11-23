@@ -27,7 +27,7 @@ foreach (ambilBilik(db()) as $b) {
 $total    = count($semua_bilik);
 $terisi   = count(array_filter($semua_bilik, fn($b) => $b['status'] === 'dipakai'));   // sedang dipakai sekarang
 $tersedia = $total - $terisi;                                                           // bisa langsung dipakai sekarang
-$label_status = ['tersedia' => 'available', 'dipakai' => 'in use', 'dipesan' => 'booked'];
+$label_status = ['tersedia' => 'kosong bos', 'dipakai' => 'dipakai ye', 'dipesan' => 'di booking'];
 
 ?>
 

@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/fungsi.php';
 
 $page_title = "Bilik Terpakai";
 $nav_aktif  = "dipakai";
+$body_class = "adm-dipakai";   // tema tampilan khusus halaman ini (lihat bagian akhir admin.css)
 $auto_refresh = 30;   // muat ulang otomatis tiap 30 detik (butuh baris meta di admin-header.php)
 include __DIR__ . '/../includes/admin-header.php';
 
@@ -97,14 +98,20 @@ $persen       = $total_bilik > 0 ? round($jumlah_semua / $total_bilik * 100) : 0
         <!-- ===== Okupansi ===== -->
         <section class="adm-okupansi" aria-label="Okupansi">
             <span class="adm-okupansi-ikon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
             </span>
             <div class="adm-okupansi-isi">
                 <h2>Total Okupansi: <?php echo $jumlah_semua; ?>/<?php echo $total_bilik; ?></h2>
                 <p><?php echo $siap; ?> Bilik Siap Disewakan</p>
             </div>
-            <div class="adm-bar" role="progressbar" aria-valuenow="<?php echo $persen; ?>" aria-valuemin="0" aria-valuemax="100">
-                <span style="width: <?php echo $persen; ?>%"></span>
+            <div class="adm-okupansi-bar">
+                <div class="adm-bar" role="progressbar" aria-valuenow="<?php echo $persen; ?>" aria-valuemin="0" aria-valuemax="100">
+                    <span style="width: <?php echo $persen; ?>%"></span>
+                </div>
+                <div class="adm-bar-label">
+                    <span>Terpakai (<?php echo $persen; ?>%)</span>
+                    <span>Tersedia: <?php echo $siap; ?> Unit</span>
+                </div>
             </div>
         </section>
 
