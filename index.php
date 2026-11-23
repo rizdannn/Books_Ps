@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/fungsi.php';
 
 $page_title    = "Daftar Bilik";
 $page_subtitle = "Daftar Bilik";
+$body_class    = "plg-home";   // tema tampilan baru (lihat bagian akhir style.css)
 $tampil_label  = true;
 
 $daftar = ambilBilik(db(), null);

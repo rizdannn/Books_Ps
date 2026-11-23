@@ -4,6 +4,7 @@
 //   $page_title    = "Daftar Bilik";   // teks di tab browser
 //   $page_subtitle = "Daftar Bilik";   // teks kecil di bawah nama brand (boleh dikosongkan)
 //   $tombol_kembali = "index.php";     // (opsional) kalau diisi, header berubah jadi mode kembali
+//   $body_class = "plg-home";          // (opsional) tema tampilan khusus halaman (lihat bagian akhir style.css)
 //   include __DIR__ . '/includes/header.php';
 
 // $base = awalan path ke root proyek, supaya link CSS/JS/gambar tetap benar
@@ -23,9 +24,9 @@ $base   = $__rel === '' ? '' : str_repeat('../', substr_count($__rel, '/') + 1);
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?php echo $base; ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo $base; ?>assets/css/style.css?v=<?php echo @filemtime($__root . '/assets/css/style.css'); ?>">
 </head>
-<body>
+<body<?php echo !empty($body_class) ? ' class="' . htmlspecialchars($body_class) . '"' : ''; ?>>
 
 <?php if (!empty($tombol_kembali)): ?>
     <!-- Mode halaman dalam: tombol kembali + judul di tengah.

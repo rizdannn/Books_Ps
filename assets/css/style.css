@@ -1458,3 +1458,268 @@ button {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* =====================================================================
+   TAMPILAN BARU PELANGGAN - HALAMAN DAFTAR BILIK
+   Dipakai index.php, ps4.php, ps5.php lewat $body_class = "plg-home".
+   Semua aturan berawalan ".plg-home" jadi halaman lain tidak terpengaruh.
+   Dasarnya layar HP (2 kolom); di bawah ada penyesuaian untuk layar lebih lebar.
+   ===================================================================== */
+.plg-home {
+    --p-garis:     #e4e8f4;   /* garis tipis kotak / tombol filter */
+    --p-hijau:     #1f9d55;   /* teks & titik "Tersedia"           */
+    --p-hijau-bg:  #e8f7ee;   /* latar "Tersedia"                  */
+    --p-merah:     #e0342f;   /* teks "Terisi: ..."                */
+    --p-abu:       #8a91a8;   /* teks kecil redup                  */
+    background-color: #f8f9fd;
+}
+
+/* ---------- Header ---------- */
+.plg-home .topbar {
+    box-shadow: none;
+    border-bottom: 1px solid #eceff8;
+}
+.plg-home .topbar-isi {
+    max-width: 1160px;
+    padding: 0.8rem 1rem;
+}
+.plg-home .brand {
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+}
+.plg-home .subjudul {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--teks-redup);
+}
+.plg-home .btn-notif {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--p-garis);
+    background-color: #fff;
+}
+.plg-home .btn-notif .ikon,
+.plg-home .btn-notif img {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+/* ---------- Isi halaman ---------- */
+.plg-home .konten {
+    max-width: 1160px;
+    padding: 1.25rem 1rem 2.5rem;
+}
+
+/* ---------- Kartu sambutan ---------- */
+.plg-home .hero {
+    padding: 1.4rem 1.2rem;
+    border-radius: 22px;
+    background: radial-gradient(120% 150% at 0% 100%, #eef3ff 0%, #ffffff 62%);
+    box-shadow: 0 4px 24px rgba(40, 56, 130, 0.06);
+    margin-bottom: 1.6rem;
+}
+.plg-home .hero::after {
+    display: none;
+}
+.plg-home .hero-label {
+    gap: 0.35rem;
+    padding: 0.28rem 0.7rem;
+    border: 1px solid #cfdcf8;
+    border-radius: 999px;
+    background-color: #f3f6ff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.plg-home .hero-label .ikon {
+    font-size: 0.9rem;
+}
+.plg-home .hero h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.6rem;
+}
+.plg-home .hero-teks {
+    max-width: 36rem;
+    font-size: 0.88rem;
+    margin-bottom: 1.4rem;
+}
+.plg-home .alamat {
+    max-width: 36rem;
+    gap: 0.8rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid #e3e9f8;
+    border-radius: 14px;
+    background-color: #f8faff;
+}
+.plg-home .alamat-ikon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #e3e9f8;
+    border-radius: 10px;
+    font-size: 1.05rem;
+}
+.plg-home .alamat-jalan {
+    font-size: 0.8rem;
+}
+.plg-home .alamat-jam {
+    font-size: 0.78rem;
+}
+
+/* ---------- Kategori konsol: judul di atas, filter kiri, jumlah bilik kanan ---------- */
+.plg-home .kategori {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "judul judul"
+        "filter siap";
+    align-items: end;
+    column-gap: 1rem;
+    margin-bottom: 0;
+}
+.plg-home .kategori-atas {
+    display: contents;          /* anak-anaknya ikut diatur oleh grid .kategori */
+}
+.plg-home .kategori-atas h2 {
+    grid-area: judul;
+    margin-bottom: 0.7rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--p-abu);
+}
+.plg-home .siap {
+    grid-area: siap;
+    margin-bottom: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.plg-home .titik-siap {
+    width: 0.45rem;
+    height: 0.45rem;
+    background-color: var(--biru);
+}
+.plg-home .filter-konsol {
+    grid-area: filter;
+    gap: 0.5rem;
+}
+.plg-home .filter-konsol a {
+    padding: 0.5rem 1.05rem;
+    border: 1px solid var(--p-garis);
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: none;
+}
+.plg-home .filter-konsol a.aktif {
+    border-color: var(--biru);
+}
+
+/* ---------- Kartu bilik ---------- */
+.plg-home .daftar-bilik {
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+}
+.plg-home .bilik {
+    padding: 1rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 14px rgba(40, 56, 130, 0.06);
+}
+.plg-home .label-konsol {
+    padding: 0.18rem 0.5rem;
+    border-radius: 6px;
+    background-color: #eff1f7;
+    color: #4a5270;
+    font-size: 0.66rem;
+    font-weight: 600;
+}
+.plg-home .status {
+    background-color: var(--p-hijau-bg);
+    color: var(--p-hijau);
+    font-size: 0.66rem;
+    font-weight: 600;
+}
+.plg-home .status .titik {
+    background-color: var(--p-hijau);
+}
+.plg-home .status.penuh {
+    background-color: #fdecec;
+    color: #c62828;
+}
+.plg-home .status.penuh .titik {
+    background-color: #c62828;
+}
+.plg-home .bilik h3 {
+    margin-top: 0.9rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.plg-home .bilik-gambar {
+    height: 4.6rem;
+    margin: 0.8rem 0 1rem;
+    border-radius: 14px;
+    background-color: #eff4fd;
+}
+.plg-home .tarif-label {
+    font-size: 0.7rem;
+    color: var(--p-abu);
+}
+.plg-home .tarif {
+    margin-top: 0.1rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+.plg-home .tarif .per-jam {
+    font-size: 0.68rem;
+    color: var(--p-abu);
+}
+.plg-home .jadwal-terisi {
+    margin-top: 0.3rem;
+    margin-bottom: 0;
+    font-size: 0.68rem;
+    color: var(--p-merah);
+}
+/* jarak sebelum tombol: tombol selalu rata di dasar kartu */
+.plg-home .bilik > :nth-last-child(2) {
+    margin-bottom: 0.9rem;
+}
+.plg-home .bilik .btn-pilih {
+    margin-top: auto;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ---------- Layar lebih lebar ---------- */
+@media (min-width: 640px) {
+    .plg-home .hero {
+        padding: 1.9rem;
+    }
+    .plg-home .hero h1 {
+        font-size: 2rem;
+    }
+    .plg-home .bilik-gambar {
+        height: 6rem;
+    }
+}
+
+@media (min-width: 900px) {
+    .plg-home .topbar-isi {
+        padding: 0.9rem 2.25rem;
+    }
+    .plg-home .konten {
+        padding: 1.6rem 2.25rem 3rem;
+    }
+    .plg-home .hero {
+        padding: 2.2rem;
+        margin-bottom: 2.6rem;
+    }
+    .plg-home .daftar-bilik {
+        gap: 1.4rem;
+        margin-top: 1.8rem;
+    }
+    .plg-home .bilik {
+        padding: 1.3rem;
+    }
+}

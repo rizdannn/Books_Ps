@@ -86,7 +86,7 @@ function ambilTerisiHariIni(PDO $pdo, int $bilikId): array {
 function teksJadwal(array $jadwal): string {
     $bagian = [];
     foreach ($jadwal as [$mulai, $selesai]) {
-        $bagian[] = kodeJam($mulai) . '-' . kodeJam($selesai);
+        $bagian[] = kodeJam($mulai) . '–' . kodeJam($selesai);
     }
     return implode(', ', $bagian);
 }
