@@ -43,7 +43,7 @@ function ambilBilik(PDO $pdo, ?string $konsol = null, ?string $nama = null): arr
     $jamSekarang = (int) date('G');
     $st = $pdo->prepare(
         "SELECT bilik_id, jam_mulai, jam_selesai FROM reservasi
-         WHERE tanggal = :tgl AND status <> 'batal' AND jam_selesai > :jam
+         WHERE tanggal = :tgl AND status = 'dipesan' AND jam_selesai > :jam
          ORDER BY jam_mulai"
     );
     $st->execute([':tgl' => date('Y-m-d'), ':jam' => $jamSekarang]);
@@ -71,7 +71,7 @@ function ambilBilik(PDO $pdo, ?string $konsol = null, ?string $nama = null): arr
 function ambilTerisiHariIni(PDO $pdo, int $bilikId): array {
     $st = $pdo->prepare(
         "SELECT jam_mulai, jam_selesai FROM reservasi
-         WHERE bilik_id = :id AND tanggal = :tgl AND status <> 'batal'
+         WHERE bilik_id = :id AND tanggal = :tgl AND status = 'dipesan'
          ORDER BY jam_mulai"
     );
     $st->execute([':id' => $bilikId, ':tgl' => date('Y-m-d')]);
@@ -149,7 +149,7 @@ function ambilSesiHariIni(PDO $pdo): array {
                 b.nama AS bilik, b.konsol
          FROM reservasi r
          JOIN bilik b ON b.id = r.bilik_id
-         WHERE r.tanggal = :tgl AND r.status <> 'batal' AND r.jam_selesai > :jam
+         WHERE r.tanggal = :tgl AND r.status = 'dipesan' AND r.jam_selesai > :jam
          ORDER BY r.jam_mulai, b.nama"
     );
     $st->execute([':tgl' => date('Y-m-d'), ':jam' => (int) date('G')]);

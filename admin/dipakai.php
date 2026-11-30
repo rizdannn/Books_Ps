@@ -21,6 +21,7 @@ foreach (ambilSesiHariIni($pdo) as $s) {
     if ($s['jam_mulai'] > $jamSekarang) continue;      // belum mulai -> halaman Dipesan
     preg_match('/\d+/', $s['bilik'], $m);
     $dipakai[] = [
+        'kode'       => $s['kode'],
         'nomor'      => (int) $m[0],
         'konsol'     => $s['konsol'],
         'tag'        => $s['konsol'] === 'ps5' ? 'PRO' : '',
@@ -41,6 +42,17 @@ $jumlah_ps4   = count(array_filter($dipakai, fn($d) => $d['konsol'] === 'ps4'));
 $jumlah_ps5   = count(array_filter($dipakai, fn($d) => $d['konsol'] === 'ps5'));
 $siap         = $total_bilik - $jumlah_semua;
 $persen       = $total_bilik > 0 ? round($jumlah_semua / $total_bilik * 100) : 0;
+
+$pesan_info = [
+    'ditambah'  => 'Waktu sesi berhasil ditambah.',
+    'dihentikan' => 'Sesi berhasil dihentikan. Bilik sudah tersedia lagi.',
+];
+$pesan_error = [
+    'csrf'    => 'Sesi form sudah kedaluwarsa. Muat ulang halaman lalu coba lagi.',
+    'tidakada' => 'Sesi tidak ditemukan atau sudah berakhir.',
+];
+$info  = $pesan_info[$_GET['info'] ?? ''] ?? null;
+$error = $pesan_error[$_GET['error'] ?? ''] ?? null;
 ?>
 
         <!-- ===== Judul halaman ===== -->
@@ -49,6 +61,9 @@ $persen       = $total_bilik > 0 ? round($jumlah_semua / $total_bilik * 100) : 0
             <h1>Bilik Terpakai</h1>
             <p class="adm-judul-teks">Pantau durasi rental bilik yang sedang aktif</p>
         </section>
+
+        <?php if ($info): ?><div class="adm-notif-ok" role="status"><?php echo htmlspecialchars($info); ?></div><?php endif; ?>
+        <?php if ($error): ?><div class="kotak-error" role="alert"><?php echo htmlspecialchars($error); ?></div><?php endif; ?>
 
         <!-- ===== Filter konsol (dengan jumlah) ===== -->
         <nav class="adm-filter" aria-label="Filter konsol">
@@ -86,9 +101,9 @@ $persen       = $total_bilik > 0 ? round($jumlah_semua / $total_bilik * 100) : 0
                         <span class="adm-kartu-stik">Meja #<?php echo str_pad($d['nomor'], 2, '0', STR_PAD_LEFT); ?></span>
                     </div>
                 </div>
-                <a class="adm-btn-booking" href="#" aria-label="Kelola <?php echo $nama; ?>">
+                <a class="adm-btn-booking" href="kelola.php?kode=<?php echo urlencode($d['kode']); ?>" aria-label="Kelola <?php echo $nama; ?>">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                    BOOKING / KELOLA
+                    KELOLA
                 </a>
             </article>
             <?php endforeach; ?>

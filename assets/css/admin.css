@@ -1147,3 +1147,38 @@ body.adm-dipesan {
 @media (prefers-reduced-motion: reduce) {
     .adm-dipesan *, .adm-dipesan *::before { transition: none !important; }
 }
+
+/* =====================================================================
+   HALAMAN KELOLA SESI (admin/kelola.php) - tambah waktu / hentikan sesi
+   ===================================================================== */
+.adm-notif-ok {
+    margin-bottom: 1rem; padding: 0.8rem 1rem; border-radius: 14px;
+    background: #e6f6ec; color: #1b6b3a; font-size: 0.85rem; font-weight: 600;
+}
+.adm-kelola .adm-kartu { margin-bottom: 1rem; padding: 1.2rem; }
+.adm-kelola .adm-kelola-sisa {
+    display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+    padding: 1rem; border-radius: 16px; background: #eef2ff; border: 1px solid #dfe6fb; color: var(--biru);
+}
+.adm-kelola .adm-kelola-sisa strong { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; }
+.adm-kelola .adm-kelola-sisa.mendesak { background: #fdeeee; border-color: #f6cfcf; color: #d64545; }
+.adm-kelola .adm-kelola-rincian { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1rem 0 0; }
+.adm-kelola .adm-kelola-rincian dt { font-size: 0.7rem; color: #8a91a8; }
+.adm-kelola .adm-kelola-rincian dd { margin: 0.1rem 0 0; font-size: 0.9rem; font-weight: 700; }
+.adm-kelola .adm-kelola-aksi h2 { margin: 0 0 0.7rem; font-size: 1rem; font-weight: 800; }
+.adm-kelola .adm-kelola-form { display: grid; gap: 0.7rem; margin-top: 0.7rem; }
+.adm-kelola .adm-pilih-durasi {
+    width: 100%; padding: 0.8rem 2rem 0.8rem 0.9rem; border: 1px solid #e4e8f5; border-radius: 12px;
+    background: #fff url("../img/chevron-bawah.svg") no-repeat right 0.7rem center / 0.9rem;
+    -webkit-appearance: none; appearance: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--teks);
+}
+.adm-kelola .adm-btn-booking { margin-top: 0; padding: 0.95rem; border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+.adm-kelola .adm-btn-henti {
+    padding: 0.95rem; border: 0; border-radius: 14px; background: #d64545; color: #fff;
+    font: inherit; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; cursor: pointer;
+}
+.adm-kelola .adm-btn-henti:hover { background: #b83636; }
+.adm-kelola .adm-kelola-kembali { display: block; text-align: center; margin-top: 0.5rem; font-size: 0.85rem; font-weight: 700; color: var(--biru); }
+@media (min-width: 640px) {
+    .adm-kelola .adm-konten { max-width: 560px; }
+}

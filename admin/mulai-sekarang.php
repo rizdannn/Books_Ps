@@ -52,7 +52,7 @@ try {
 
     $st = $pdo->prepare(
         "SELECT 1 FROM reservasi
-         WHERE bilik_id = :id AND tanggal = :tgl AND status <> 'batal'
+         WHERE bilik_id = :id AND tanggal = :tgl AND status = 'dipesan'
            AND jam_mulai < :selesai AND jam_selesai > :mulai
          LIMIT 1"
     );
