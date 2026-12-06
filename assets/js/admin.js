@@ -22,3 +22,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+
+// Tombol cetak pada halaman struk admin
+document.addEventListener("DOMContentLoaded", function () {
+    const btnCetak = document.getElementById("adm-btn-cetak");
+    if (btnCetak) btnCetak.addEventListener("click", function () { window.print(); });
+});

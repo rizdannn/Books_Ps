@@ -1,5 +1,3 @@
--- Neo Rental PS (BOOKPS) - skema PostgreSQL
--- Jalankan sekali di database "bookps" (query editor / psql).
 
 CREATE TABLE bilik (
     id      SERIAL PRIMARY KEY,
@@ -15,9 +13,9 @@ CREATE TABLE reservasi (
     nama        VARCHAR(60) NOT NULL,
     hp          VARCHAR(15) NOT NULL,
     tanggal     DATE        NOT NULL,
-    jam_mulai   SMALLINT    NOT NULL CHECK (jam_mulai   BETWEEN 10 AND 23),
-    jam_selesai SMALLINT    NOT NULL CHECK (jam_selesai BETWEEN 11 AND 24),
-    durasi      SMALLINT    NOT NULL CHECK (durasi BETWEEN 1 AND 4),
+    jam_mulai   SMALLINT    NOT NULL CHECK (jam_mulai   BETWEEN 0 AND 23),
+    jam_selesai SMALLINT    NOT NULL CHECK (jam_selesai BETWEEN 1 AND 24),
+    durasi      SMALLINT    NOT NULL CHECK (durasi BETWEEN 1 AND 14),
     total       INTEGER     NOT NULL CHECK (total > 0),
     status      VARCHAR(10) NOT NULL DEFAULT 'dipesan' CHECK (status IN ('dipesan', 'selesai', 'batal')),
     dibuat      TIMESTAMP   NOT NULL DEFAULT now(),

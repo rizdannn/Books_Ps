@@ -1,7 +1,4 @@
 <?php
-// includes/admin-nav.php
-// Menutup <main>, menampilkan navigasi bawah, lalu menutup HTML.
-// Set sebelum include:  $nav_aktif = "tersedia";   // tersedia | home | dipesan | dipakai
 $nav_aktif = $nav_aktif ?? '';
 
 $__menu = [

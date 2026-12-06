@@ -13,7 +13,7 @@
                 </span>
                 <div>
                     <p class="alamat-jalan">Jl. Semeru Kabupaten Lumajang</p>
-                    <p class="alamat-jam">Buka Setiap Hari: 10:00 - 24:00 WIB</p>
+                    <p class="alamat-jam">Buka 24 Jam Setiap Hari</p>
                 </div>
             </div>
         </section>

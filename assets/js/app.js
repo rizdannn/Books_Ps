@@ -62,7 +62,7 @@ function initReservasi() {
 // server (atribut data-* pada <form> di booking.php), bukan dari alamat.
 // =====================================================================
 
-const JAM_BUKA  = 10;   // rental buka 10.00
+const JAM_BUKA  = 0;    // rental buka 24 jam (00.00)
 const JAM_TUTUP = 24;   // rental tutup 24.00
 const JAM_AWAL  = 14;   // jam yang dipilih lebih dulu (kalau masih tersedia)
 

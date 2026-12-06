@@ -1,7 +1,7 @@
 <?php
 // includes/fungsi.php - fungsi bantu (dipakai semua halaman pelanggan)
 
-const JAM_BUKA  = 10;   // rental buka 10.00
+const JAM_BUKA  = 0;    // rental buka 24 jam (00.00)
 const JAM_TUTUP = 24;   // rental tutup 24.00
 
 const LABEL_KONSOL = ['ps4' => 'PS 4', 'ps5' => 'PS 5 Pro'];

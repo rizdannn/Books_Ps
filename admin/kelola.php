@@ -59,17 +59,101 @@ $error = $pesan_error[$_GET['error'] ?? ''] ?? null;
 $page_title = "Kelola " . namaPendek($s['bilik']);
 $nav_aktif  = "dipakai";
 $body_class = "adm-dipakai adm-kelola";
-include __DIR__ . '/../includes/admin-header.php';
+include __DIR__ . '/../includes/admin-header.php';   // ini juga mengisi variabel $base
 ?>
+
+        <!-- Tampilan baru halaman Kelola Sesi. CSS disematkan di sini supaya cukup mengganti 1 file ini. -->
+        <style>
+            body.adm-kelola { background: #f7f8fc; }
+            body.adm-kelola .adm-konten { max-width: 29rem; padding-top: 1.6rem; }
+
+            /* ---------- Judul ---------- */
+            body.adm-kelola .adm-judul { margin-bottom: 1.3rem; }
+            body.adm-kelola .adm-chip-live {
+                background: #fff; border: 1px solid #e4e8f5; color: var(--teks);
+                font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; box-shadow: none;
+            }
+            body.adm-kelola .adm-titik-live { background: var(--teks); }
+            body.adm-kelola .adm-judul h1 { font-size: 2rem; letter-spacing: -0.04em; color: var(--teks); }
+            body.adm-kelola .adm-judul-teks { margin-top: 0.35rem; max-width: none; font-size: 0.78rem; color: #7b829a; }
+            body.adm-kelola .adm-judul-teks strong { color: var(--teks); font-weight: 700; }
+            body.adm-kelola .adm-kode {
+                display: inline-block; padding: 0.1rem 0.4rem; border: 1px solid #e4e8f5; border-radius: 6px;
+                background: #f3f5fb; color: #4a5270;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.68rem;
+            }
+
+            /* ---------- Kartu umum ---------- */
+            body.adm-kelola .adm-kartu {
+                margin-bottom: 1rem; padding: 1.4rem; border-radius: 20px;
+                background: #fff; border: 1px solid #eceff8; box-shadow: 0 1px 3px rgba(40, 56, 130, 0.05);
+            }
+            body.adm-kelola .adm-kartu:hover { transform: none; box-shadow: 0 1px 3px rgba(40, 56, 130, 0.05); }
+
+            /* ---------- Info sesi (sisa waktu + rincian) ---------- */
+            body.adm-kelola .adm-kelola-info { padding: 0; overflow: hidden; }
+            body.adm-kelola .adm-kelola-sisa {
+                display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+                padding: 1.3rem 1rem 1.4rem; border: 0; border-bottom: 1px solid #eceff8; border-radius: 0;
+                background: #f8f9fc; color: var(--teks);
+            }
+            body.adm-kelola .adm-label-kecil {
+                font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teks);
+            }
+            body.adm-kelola .adm-kelola-sisa strong { font-size: 3rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.05em; }
+            body.adm-kelola .adm-kelola-sisa.mendesak { background: #f8f9fc; border-color: #eceff8; color: var(--teks); }
+            body.adm-kelola .adm-kelola-rincian {
+                display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; margin: 0; padding: 1.3rem 1.4rem 1.4rem;
+            }
+            body.adm-kelola .adm-kelola-rincian dt { font-size: 0.68rem; color: #8a91a8; }
+            body.adm-kelola .adm-kelola-rincian dd { margin: 0.25rem 0 0; font-size: 0.92rem; font-weight: 700; color: var(--teks); }
+
+            /* ---------- Kartu aksi (tambah waktu / hentikan sesi) ---------- */
+            body.adm-kelola .adm-kelola-aksi h2 { margin: 0 0 0.9rem; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+            body.adm-kelola .adm-kelola-aksi .adm-mulai-info {
+                margin: -0.4rem 0 1rem; font-size: 0.78rem; line-height: 1.55; color: #6b7390;
+            }
+            body.adm-kelola .adm-kelola-aksi .adm-mulai-info strong { color: var(--teks); font-weight: 700; }
+            body.adm-kelola .adm-kelola-form { display: grid; gap: 0.75rem; margin-top: 0; }
+            body.adm-kelola .adm-pilih-durasi {
+                width: 100%; padding: 0.8rem 2.2rem 0.8rem 0.9rem; border: 1px solid #d9deee; border-radius: 12px;
+                background: #f8f9fc url("<?php echo $base; ?>assets/img/chevron-bawah.svg") no-repeat right 0.8rem center / 0.9rem;
+                -webkit-appearance: none; appearance: none;
+                font: inherit; font-size: 0.85rem; font-weight: 500; color: var(--teks);
+            }
+            body.adm-kelola .adm-pilih-durasi:focus { outline: 2px solid var(--biru); outline-offset: 1px; }
+            body.adm-kelola .adm-btn-booking,
+            body.adm-kelola .adm-btn-henti {
+                display: block; width: 100%; margin: 0; padding: 0.85rem; border: 0; border-radius: 10px;
+                font: inherit; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-align: center; color: #fff; cursor: pointer;
+                transition: background-color 0.15s, transform 0.1s;
+            }
+            body.adm-kelola .adm-btn-booking { background: var(--biru); box-shadow: 0 4px 10px rgba(58, 99, 224, 0.28); }
+            body.adm-kelola .adm-btn-booking:hover { background: var(--biru-gelap); }
+            body.adm-kelola .adm-btn-henti { background: #d04343; box-shadow: 0 4px 10px rgba(208, 67, 67, 0.25); }
+            body.adm-kelola .adm-btn-henti:hover { background: #b83636; }
+            body.adm-kelola .adm-btn-booking:active,
+            body.adm-kelola .adm-btn-henti:active { transform: translateY(1px); }
+
+            /* ---------- Tombol kembali ---------- */
+            body.adm-kelola .adm-kelola-kembali {
+                display: block; width: fit-content; margin: 1.3rem auto 0; padding: 0.6rem 1.2rem;
+                border: 1px solid #dfe3f0; border-radius: 10px; background: #fff;
+                font-size: 0.8rem; font-weight: 600; color: var(--teks); text-align: center;
+                transition: background-color 0.15s;
+            }
+            body.adm-kelola .adm-kelola-kembali:hover { background: #f3f5fb; }
+        </style>
 
         <section class="adm-judul">
             <p class="adm-chip-live"><span class="adm-titik-live" aria-hidden="true"></span>KELOLA SESI</p>
             <h1><?php echo h(namaPendek($s['bilik'])); ?> – <?php echo strtoupper(h($s['konsol'])); ?></h1>
-            <p class="adm-judul-teks">Pelanggan: <?php echo h($s['pelanggan']); ?> · Kode <?php echo h($s['kode']); ?></p>
+            <p class="adm-judul-teks">Pelanggan: <strong><?php echo h($s['pelanggan']); ?></strong> · Kode <code class="adm-kode"><?php echo h($s['kode']); ?></code></p>
         </section>
 
         <?php if ($error): ?><div class="kotak-error" role="alert"><?php echo h($error); ?></div><?php endif; ?>
 
+        <!-- ===== Info sesi ===== -->
         <section class="adm-kartu adm-kelola-info" aria-label="Info sesi">
             <div class="adm-kelola-sisa<?php echo $sisa_menit <= 10 ? ' mendesak' : ''; ?>">
                 <span class="adm-label-kecil">Sisa waktu</span>
@@ -87,7 +171,7 @@ include __DIR__ . '/../includes/admin-header.php';
         <section class="adm-kartu adm-kelola-aksi" aria-label="Tambah waktu">
             <h2>Tambah Waktu</h2>
             <?php if ($maks_tambah < 1): ?>
-            <p class="adm-mulai-info">Waktu tidak bisa ditambah (sudah jam tutup atau ada booking di jam berikutnya).</p>
+            <p class="adm-mulai-info" style="margin-top:0;margin-bottom:0;">Waktu tidak bisa ditambah (sudah jam tutup atau ada booking di jam berikutnya).</p>
             <?php else: ?>
             <form action="proses-kelola.php" method="post" class="adm-kelola-form">
                 <input type="hidden" name="csrf" value="<?php echo csrf_token(); ?>">
@@ -116,7 +200,7 @@ include __DIR__ . '/../includes/admin-header.php';
             </form>
         </section>
 
-        <a class="adm-kelola-kembali" href="dipakai.php">← Kembali ke Bilik Terpakai</a>
+        <a class="adm-kelola-kembali" href="dipakai.php">Kembali ke Bilik Terpakai</a>
 
         <script>
         // hitung mundur sisa waktu tiap detik (tampilan saja; waktu asli tetap dari server)

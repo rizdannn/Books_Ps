@@ -17,6 +17,7 @@ $sesi = [];
 foreach (ambilSesiHariIni(db()) as $s) {
     if ($s['jam_mulai'] <= $jamSekarang) continue;
     $sesi[] = [
+        'kode'      => $s['kode'],
         'bilik'     => namaPendek($s['bilik']),
         'konsol'    => $s['konsol'],
         'pelanggan' => $s['pelanggan'],
@@ -48,7 +49,7 @@ $jumlah = count($sesi);
         <section class="adm-sesi-wadah" aria-label="Daftar sesi dipesan">
             <div class="adm-sesi-daftar">
                 <?php foreach ($sesi as $s): $durasi = $s['selesai'] - $s['mulai']; ?>
-                <article class="adm-sesi" data-konsol="<?php echo $s['konsol']; ?>">
+                <a class="adm-sesi adm-sesi-link" href="struk.php?kode=<?php echo urlencode($s['kode']); ?>" data-konsol="<?php echo $s['konsol']; ?>" aria-label="Lihat struk <?php echo htmlspecialchars($s['bilik']); ?> atas nama <?php echo htmlspecialchars($s['pelanggan']); ?>">
                     <span class="adm-kartu-ikon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.5 7A3 3 0 0 0 4.2 19a3 3 0 0 0 2.4-1.2L8 16h8l1.4 1.8a3 3 0 0 0 2.4 1.2 3 3 0 0 0 2.9-3.8l-1.5-7A4 4 0 0 0 17.3 5z"/></svg>
                     </span>
@@ -67,7 +68,7 @@ $jumlah = count($sesi);
                         <span class="adm-sesi-jam"><?php echo $jam($s['mulai']); ?> – <?php echo $jam($s['selesai']); ?></span>
                         <span class="adm-kartu-stik"><?php echo $durasi; ?> Jam Sesi</span>
                     </div>
-                </article>
+                </a>
                 <?php endforeach; ?>
                 <p class="adm-kosong" id="adm-kosong"<?php echo $sesi ? ' hidden' : ''; ?>>Tidak ada sesi untuk kategori ini.</p>
             </div>
