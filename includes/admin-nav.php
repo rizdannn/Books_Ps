@@ -6,6 +6,7 @@ $__menu = [
     'home'     => ['Home',     'index.php',    '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>'],
     'dipesan'  => ['Dipesan',  'dipesan.php',  '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'],
     'dipakai'  => ['Dipakai',  'dipakai.php',  '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>'],
+    'game'     => ['Kelola Game', 'game.php',  '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>'],
 ];
 ?>
     </main>

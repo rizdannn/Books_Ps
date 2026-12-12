@@ -229,6 +229,67 @@ function initTiket() {
     }
 }
 
+// =====================================================================
+// KOLEKSI GAME TERSEDIA (filter konsol instan dengan event delegation)
+// =====================================================================
+function terapkanFilterGame(section, pilih) {
+    const filterBtns     = section.querySelectorAll(".game-filter button[data-filter]");
+    const spotlightItems = section.querySelectorAll(".game-spotlight");
+    const spotlightWrap  = section.querySelector("#game-spotlight-wrap");
+    const cards          = section.querySelectorAll(".game-card");
+    const gridWrap       = section.querySelector("#game-grid");
+    const kosong         = section.querySelector("#game-kosong");
+    const emptyJudul     = section.querySelector("#game-empty-judul");
+    const emptyTeks      = section.querySelector("#game-empty-teks");
+
+    let tampilSpotlight = 0;
+    let tampilGrid = 0;
+
+    filterBtns.forEach(function (b) {
+        const aktif = b.dataset.filter === pilih;
+        b.classList.toggle("aktif", aktif);
+        b.setAttribute("aria-selected", aktif ? "true" : "false");
+    });
+
+    spotlightItems.forEach(function (item) {
+        const cocok = pilih === "semua" || item.dataset.konsol === pilih;
+        item.hidden = !cocok;
+        if (cocok) tampilSpotlight++;
+    });
+
+    cards.forEach(function (card) {
+        const cocok = pilih === "semua" || card.dataset.konsol === pilih;
+        card.hidden = !cocok;
+        if (cocok) tampilGrid++;
+    });
+
+    if (spotlightWrap) spotlightWrap.hidden = tampilSpotlight === 0;
+    if (gridWrap) gridWrap.hidden = tampilGrid === 0;
+
+    if (kosong) {
+        const totalTampil = tampilSpotlight + tampilGrid;
+        kosong.hidden = totalTampil > 0;
+        if (totalTampil === 0 && pilih === "ps4") {
+            if (emptyJudul) emptyJudul.textContent = "Daftar Game PS 4 Segera Hadir";
+            if (emptyTeks) emptyTeks.textContent = "Daftar game PS 4 belum tersedia / segera hadir. Silakan cek koleksi game PS 5 kami untuk pilihan mabar seru.";
+        } else if (totalTampil === 0) {
+            if (emptyJudul) emptyJudul.textContent = "Belum Ada Game Tersedia";
+            if (emptyTeks) emptyTeks.textContent = "Belum ada game yang terdaftar untuk kategori ini.";
+        }
+    }
+}
+
+// Event delegation agar tombol filter selalu merespons klik meskipun DOM berubah
+document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".game-filter button[data-filter]");
+    if (!btn) return;
+
+    const section = btn.closest("#katalog-game");
+    if (!section) return;
+
+    terapkanFilterGame(section, btn.dataset.filter);
+});
+
 document.addEventListener("DOMContentLoaded", function () {
     initReservasi();
     initBooking();

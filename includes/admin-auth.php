@@ -19,6 +19,10 @@ function wajib_login(): void {
     unset($_SESSION['dari_admin']);
 }
 
+function cek_admin(): void {
+    wajib_login();
+}
+
 function kembali_ke_admin(): bool {
     return admin_sudah_login() && !empty($_SESSION['dari_admin']);
 }

@@ -162,3 +162,28 @@ function ambilSesiHariIni(PDO $pdo): array {
     }
     return $hasil;
 }
+
+/**
+ * Ambil daftar game dari database, opsional filter konsol ('ps4' / 'ps5' / null).
+ * Diurutkan dengan game spotlight (is_featured) terlebih dahulu, lalu urutan ASC, id ASC.
+ */
+function ambilDaftarGame(?string $konsol = null): array {
+    $pdo = db();
+    $sql = 'SELECT id, judul, konsol, is_featured, info_pemain, deskripsi, gambar, gambar_banner, urutan FROM game';
+    $param = [];
+
+    if ($konsol === 'ps4' || $konsol === 'ps5') {
+        $sql .= ' WHERE konsol = :konsol';
+        $param[':konsol'] = $konsol;
+    }
+    $sql .= ' ORDER BY is_featured DESC, urutan ASC, id ASC';
+
+    try {
+        $st = $pdo->prepare($sql);
+        $st->execute($param);
+        return $st->fetchAll();
+    } catch (Throwable $e) {
+        error_log('ambilDaftarGame gagal: ' . $e->getMessage());
+        return [];
+    }
+}

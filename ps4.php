@@ -35,4 +35,9 @@ include __DIR__ . '/includes/hero.php';
 <?php endforeach; ?>
         </section>
 
+<?php
+$game_konsol_filter = 'ps4';
+include __DIR__ . '/includes/katalog-game.php';
+?>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>
