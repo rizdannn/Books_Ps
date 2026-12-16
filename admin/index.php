@@ -16,13 +16,28 @@ include __DIR__ . '/../includes/admin-header.php';
 //   tersedia = tidak ada reservasi tersisa hari ini
 $semua_bilik = [];
 foreach (ambilBilik(db()) as $b) {
+    $desk = trim((string) ($b['deskripsi'] ?? ''));
     $semua_bilik[] = [
-        'nama'   => namaPendek($b['nama']),
-        'konsol' => $b['konsol'],
-        'tarif'  => (int) $b['tarif'],
-        'status' => statusBilik($b),
+        'id'        => (int) $b['id'],
+        'nama'      => namaPendek($b['nama']),
+        'konsol'    => $b['konsol'],
+        'tarif'     => (int) $b['tarif'],
+        'deskripsi' => $desk !== '' ? $desk : DESKRIPSI_BILIK_DEFAULT,
+        'status'    => statusBilik($b),
     ];
 }
+
+$pesan_info = [
+    'sukses' => 'Tarif dan deskripsi bilik berhasil diperbarui.',
+];
+$pesan_error = [
+    'csrf'   => 'Sesi form kedaluwarsa. Muat ulang halaman lalu coba lagi.',
+    'bilik'  => 'Data bilik atau tarif tidak valid (minimal Rp 1.000).',
+    'desk'   => 'Deskripsi bilik tidak boleh kosong.',
+    'server' => 'Terjadi gangguan saat menyimpan perubahan bilik. Pastikan migrasi deskripsi bilik sudah dijalankan.',
+];
+$info  = $pesan_info[$_GET['info'] ?? ''] ?? null;
+$error = $pesan_error[$_GET['error'] ?? ''] ?? null;
 
 $total    = count($semua_bilik);
 $terisi   = count(array_filter($semua_bilik, fn($b) => $b['status'] === 'dipakai'));   // sedang dipakai sekarang
@@ -45,6 +60,9 @@ $label_status = ['tersedia' => 'kosong bos', 'dipakai' => 'dipakai ye', 'dipesan
             </div>
             <span class="adm-live">Live</span>
         </section>
+
+        <?php if ($info): ?><div class="adm-notif-ok" role="status"><?php echo h($info); ?></div><?php endif; ?>
+        <?php if ($error): ?><div class="kotak-error" role="alert" style="margin-bottom:1rem;"><?php echo h($error); ?></div><?php endif; ?>
 
         <!-- ===== Statistik ===== -->
         <section class="adm-statistik" aria-label="Statistik bilik">
@@ -84,7 +102,13 @@ $label_status = ['tersedia' => 'kosong bos', 'dipakai' => 'dipakai ye', 'dipesan
                 <p class="adm-bilik-status <?php echo $b['status']; ?>">(<?php echo $label_status[$b['status']]; ?>)</p>
                 <div class="adm-bilik-bawah">
                     <span class="adm-bilik-tarif">Rp <?php echo $b['tarif'] / 1000; ?>k/jam</span>
-                    <button type="button" class="adm-gigi" aria-label="Atur <?php echo htmlspecialchars($b['nama']); ?>">
+                    <button type="button" class="adm-gigi"
+                            aria-label="Atur <?php echo h($b['nama']); ?>"
+                            data-bilik-id="<?php echo (int) $b['id']; ?>"
+                            data-bilik-nama="<?php echo h($b['nama']); ?>"
+                            data-bilik-konsol="<?php echo h(strtoupper($b['konsol'])); ?>"
+                            data-bilik-tarif="<?php echo (int) $b['tarif']; ?>"
+                            data-bilik-deskripsi="<?php echo h($b['deskripsi']); ?>">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </button>
                 </div>
@@ -100,8 +124,45 @@ $label_status = ['tersedia' => 'kosong bos', 'dipakai' => 'dipakai ye', 'dipesan
             </span>
             <div>
                 <h2>Tips Pengelola</h2>
-                <p>Tekan tombol roda gigi pada bilik untuk mengatur tarif per jam, nama stasiun, atau menandai unit dalam perbaikan.</p>
+                <p>Tekan tombol roda gigi pada bilik untuk mengatur tarif sewa per jam dan deskripsi bilik yang tampil di halaman pelanggan.</p>
             </div>
         </aside>
+
+        <!-- ===== Modal Pengaturan Bilik ===== -->
+        <div class="adm-modal-backdrop" id="adm-modal-pengaturan" hidden>
+            <div class="adm-modal" role="dialog" aria-modal="true" aria-labelledby="adm-modal-judul">
+                <div class="adm-modal-atas">
+                    <div>
+                        <p class="adm-modal-sub">PENGATURAN BILIK</p>
+                        <h2 id="adm-modal-judul">Edit Tarif &amp; Deskripsi</h2>
+                    </div>
+                    <button type="button" class="adm-modal-tutup" id="adm-modal-tutup" aria-label="Tutup modal">&times;</button>
+                </div>
+
+                <form action="proses-edit-bilik.php" method="post" class="adm-modal-form">
+                    <input type="hidden" name="csrf" value="<?php echo csrf_token(); ?>">
+                    <input type="hidden" name="bilik_id" id="modal-bilik-id" value="">
+
+                    <div class="adm-modal-bilik-info" id="modal-bilik-label">Bilik 1 &bull; PS4</div>
+
+                    <div class="adm-modal-field">
+                        <label for="modal-tarif">Tarif Sewa per Jam (Rp)</label>
+                        <input type="number" id="modal-tarif" name="tarif" class="adm-modal-input"
+                               min="1000" step="1000" required placeholder="10000">
+                    </div>
+
+                    <div class="adm-modal-field">
+                        <label for="modal-deskripsi">Deskripsi Bilik</label>
+                        <textarea id="modal-deskripsi" name="deskripsi" class="adm-modal-textarea" rows="4"
+                                  required placeholder="Masukkan deskripsi fasilitas bilik..."></textarea>
+                    </div>
+
+                    <div class="adm-modal-aksi">
+                        <button type="button" class="adm-modal-batal" id="adm-modal-batal">Batal</button>
+                        <button type="submit" class="adm-modal-simpan">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
 <?php include __DIR__ . '/../includes/admin-nav.php'; ?>

@@ -44,10 +44,7 @@ $base   = $__rel === '' ? '' : str_repeat('../', substr_count($__rel, '/') + 1);
             <a class="adm-avatar" href="logout.php" title="Keluar" aria-label="Keluar dari admin">
                 <img src="<?php echo $base; ?>assets/img/orang.svg" alt="" width="18" height="18">
             </a>
-            <span class="adm-admin-info">
-                <span class="adm-admin-nama">Admin Utama</span>
-                <span class="adm-admin-peran">Superadmin</span>
-            </span>
+            <span class="adm-admin-nama">Admin Utama</span>
             </div>
         </div>
     </header>

@@ -53,7 +53,13 @@ include __DIR__ . '/includes/header.php';
                     <span class="ikon-kotak"><img src="<?php echo $base; ?>assets/img/info.svg" alt="" width="18" height="18"></span>
                     Deskripsi Bilik
                 </h2>
-                <p class="isi-kartu">Bilik privat ber-AC dengan sofa gaming ergonomis empuk, pencahayaan ambient room LED yang bisa disesuaikan, dan audio jernih. Cocok untuk main santai maupun mabar kompetitif tanpa gangguan.</p>
+                <?php
+                $deskripsi_bilik = trim((string) ($bilik['deskripsi'] ?? ''));
+                if ($deskripsi_bilik === '') {
+                    $deskripsi_bilik = DESKRIPSI_BILIK_DEFAULT;
+                }
+                ?>
+                <p class="isi-kartu"><?php echo nl2br(h($deskripsi_bilik)); ?></p>
             </section>
 
             <!-- ===== Kategori ===== -->

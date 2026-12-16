@@ -22,6 +22,6 @@ $__menu = [
         </div>
     </nav>
 
-    <script src="<?php echo $base; ?>assets/js/admin.js"></script>
+    <script src="<?php echo $base; ?>assets/js/admin.js?v=<?php echo @filemtime(dirname(__DIR__) . '/assets/js/admin.js'); ?>"></script>
 </body>
 </html>

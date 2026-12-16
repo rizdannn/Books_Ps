@@ -51,12 +51,19 @@ $jumlah_semua = count($daftar_game);
 ?>
 
         <style>
-            .adm-game-halaman .adm-konten { max-width: 72rem; }
+            .adm-game-halaman .adm-konten {
+                max-width: 72rem;
+                width: 100%;
+                box-sizing: border-box;
+                padding-bottom: 6.5rem;
+            }
             .adm-game-grid {
                 display: grid;
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 1.25rem;
                 align-items: start;
+                width: 100%;
+                max-width: 100%;
             }
             @media (min-width: 860px) {
                 .adm-game-grid {
@@ -64,11 +71,16 @@ $jumlah_semua = count($daftar_game);
                 }
             }
             .adm-game-panel {
-                padding: 1.25rem;
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+                padding: 1.15rem;
                 border-radius: 24px;
                 background: #fff;
                 border: 1px solid #f0f2fa;
                 box-shadow: 0 6px 24px rgba(40, 56, 130, 0.07);
+                overflow: hidden;
             }
             .adm-game-panel-judul {
                 display: flex;
@@ -87,7 +99,8 @@ $jumlah_semua = count($daftar_game);
                 font-weight: 700;
                 color: #c62828;
             }
-            .adm-game-form { display: grid; gap: 0.85rem; }
+            .adm-game-form { display: grid; gap: 0.85rem; width: 100%; max-width: 100%; min-width: 0; }
+            .adm-game-field { min-width: 0; max-width: 100%; }
             .adm-game-field label {
                 display: block;
                 margin-bottom: 0.35rem;
@@ -99,6 +112,9 @@ $jumlah_semua = count($daftar_game);
             .adm-game-select,
             .adm-game-textarea {
                 width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
                 padding: 0.75rem 0.9rem;
                 border: 1px solid #dfe4f3;
                 border-radius: 12px;
@@ -127,11 +143,17 @@ $jumlah_semua = count($daftar_game);
             }
             .adm-game-dua {
                 display: grid;
-                grid-template-columns: 1fr 6.5rem;
+                grid-template-columns: minmax(0, 1fr) 6rem;
                 gap: 0.7rem;
+                width: 100%;
+                max-width: 100%;
             }
             .adm-game-file {
+                display: block;
                 width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
                 padding: 0.6rem;
                 border: 1px dashed #cfd6ec;
                 border-radius: 12px;
@@ -139,11 +161,15 @@ $jumlah_semua = count($daftar_game);
                 font: inherit;
                 font-size: 0.8rem;
                 color: var(--teks-redup);
+                overflow: hidden;
             }
             .adm-game-bantuan {
                 margin-top: 0.3rem;
                 font-size: 0.72rem;
                 color: var(--teks-redup);
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+                line-height: 1.4;
             }
             .adm-game-preview {
                 display: flex;
@@ -171,6 +197,9 @@ $jumlah_semua = count($daftar_game);
                 color: #b42318;
             }
             .adm-game-submit {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
                 margin-top: 0.25rem;
                 padding: 0.9rem;
                 border: 0;
@@ -189,6 +218,7 @@ $jumlah_semua = count($daftar_game);
             /* Tabel Daftar Game */
             .adm-game-tabel-wrap {
                 overflow-x: auto;
+                max-width: 100%;
                 margin-top: 0.5rem;
             }
             .adm-game-tabel {
@@ -284,6 +314,38 @@ $jumlah_semua = count($daftar_game);
                 color: #c62828;
             }
             .adm-btn-aksi.hapus:hover { background: #fde8e8; }
+
+            /* Tampilan daftar game di mobile (< 640px): ubah baris tabel jadi kartu vertikal ringkas */
+            @media (max-width: 639px) {
+                .adm-game-tabel-wrap { overflow-x: visible; }
+                .adm-game-tabel,
+                .adm-game-tabel tbody { display: grid; gap: 0.8rem; width: 100%; }
+                .adm-game-tabel thead { display: none; }
+                .adm-game-tabel tr {
+                    display: grid;
+                    grid-template-columns: 84px minmax(0, 1fr);
+                    grid-template-areas:
+                        "thumb info"
+                        "badge badge"
+                        "aksi  aksi";
+                    gap: 0.6rem 0.8rem;
+                    padding: 0.85rem;
+                    border: 1px solid #eceff8;
+                    border-radius: 16px;
+                    background: #fafbff;
+                    box-sizing: border-box;
+                    width: 100%;
+                }
+                .adm-game-tabel td { padding: 0; border: 0; min-width: 0; }
+                .adm-game-tabel td:nth-child(1) { grid-area: thumb; }
+                .adm-game-tabel td:nth-child(2) { grid-area: info; }
+                .adm-game-tabel td:nth-child(3) { grid-area: badge; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+                .adm-game-tabel td:nth-child(4) { display: none; }
+                .adm-game-tabel td:nth-child(5) { grid-area: aksi; padding-top: 0.55rem; border-top: 1px solid #eceff8; }
+                .adm-game-judul-sel,
+                .adm-game-sub-sel { word-break: break-word; overflow-wrap: break-word; }
+                .adm-game-aksi { width: 100%; justify-content: flex-end; }
+            }
         </style>
 
         <section class="adm-judul">

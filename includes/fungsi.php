@@ -6,6 +6,8 @@ const JAM_TUTUP = 24;   // rental tutup 24.00
 
 const LABEL_KONSOL = ['ps4' => 'PS 4', 'ps5' => 'PS 5 Pro'];
 
+const DESKRIPSI_BILIK_DEFAULT = 'Bilik privat ber-AC dengan sofa gaming ergonomis empuk, pencahayaan ambient room LED yang bisa disesuaikan, dan audio jernih. Cocok untuk main santai maupun mabar kompetitif tanpa gangguan.';
+
 function h($teks): string {
     return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
 }
@@ -27,17 +29,22 @@ function formatRupiah(int $angka): string {
  *   dipakai_sekarang  = true kalau jam sekarang masuk salah satu jadwal
  */
 function ambilBilik(PDO $pdo, ?string $konsol = null, ?string $nama = null): array {
-    $sql = 'SELECT id, nama, konsol, tarif FROM bilik';
     $kondisi = [];
     $param   = [];
     if ($konsol !== null) { $kondisi[] = 'konsol = :konsol'; $param[':konsol'] = $konsol; }
     if ($nama !== null)   { $kondisi[] = 'nama = :nama';     $param[':nama']   = $nama; }
-    if ($kondisi) $sql .= ' WHERE ' . implode(' AND ', $kondisi);
-    $sql .= ' ORDER BY nama';
+    $where = $kondisi ? ' WHERE ' . implode(' AND ', $kondisi) : '';
 
-    $st = $pdo->prepare($sql);
-    $st->execute($param);
-    $daftar = $st->fetchAll();
+    try {
+        $st = $pdo->prepare('SELECT id, nama, konsol, tarif, deskripsi FROM bilik' . $where . ' ORDER BY nama');
+        $st->execute($param);
+        $daftar = $st->fetchAll();
+    } catch (Throwable $e) {
+        // Fallback jika kolom deskripsi belum dimigrasi
+        $st = $pdo->prepare('SELECT id, nama, konsol, tarif, NULL AS deskripsi FROM bilik' . $where . ' ORDER BY nama');
+        $st->execute($param);
+        $daftar = $st->fetchAll();
+    }
     if (!$daftar) return [];
 
     $jamSekarang = (int) date('G');
